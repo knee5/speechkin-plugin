@@ -13,6 +13,6 @@ cp LICENSE dist/LICENSE.txt
 (cd $S && zip -qX ../../dist/speechkin-skill.zip SKILL.md)
 (cd dist && zip -qX speechkin-skill.zip LICENSE.txt && rm LICENSE.txt)
 for z in dist/*.zip; do
-  unzip -p "$z" '*SKILL.md' | cmp -s - $S/SKILL.md || { echo "$z holds another SKILL.md"; exit 1; }
+  [ "$(unzip -p "$z" '*SKILL.md' | cksum)" = "$(cksum < $S/SKILL.md)" ] || { echo "$z holds another SKILL.md"; exit 1; }
 done
 echo "Built version $(v plugin.json)"

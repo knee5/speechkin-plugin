@@ -2,3 +2,5 @@ dist/
 .DS_Store
 evals/out/
 __pycache__/
+.vercel
+.env*
