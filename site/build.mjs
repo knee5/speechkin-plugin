@@ -124,10 +124,10 @@ write("index.html", page({
   main: `<div class="wide hero" id="plugin">
 <section>
 <h1>You remember the moment. <em>Speechkin helps you tell it.</em></h1>
-<p class="lead">A free plugin that interviews you in the AI app you already use, then writes the wedding toast, eulogy, retirement or birthday speech you have to give.</p>
+<p class="lead">Free instructions for ChatGPT, Claude, Gemini or Grok. They interview you, one question at a time, and turn your memories into a wedding toast, eulogy, retirement or birthday speech.</p>
 <div class="copy">
 <button type="button" id="copy" class="button">Copy the instructions</button>
-<p id="copy-status" role="status">Paste them into a new chat in any AI app. You install nothing.</p>
+<p id="copy-status" role="status">Paste them into a new chat in ChatGPT, Claude, Gemini or Grok and press Send. You install nothing.</p>
 <textarea id="copy-fallback" readonly hidden rows="6" aria-label="Speechkin instructions"></textarea>
 <noscript><p><a href="/downloads/SKILL.md">Open the instructions as text</a></p></noscript>
 <p class="phone-only"><a href="#install">Steps to install it on a computer</a></p>
@@ -147,7 +147,7 @@ ${app.steps.map(step => `<li>${md.renderInline(step)}</li>`).join("\n")}
 </div>`).join("\n")}
 </div>
 </fieldset>
-<p class="small">The upload needs a computer, and not all plans include it.</p>
+<p class="small">The upload needs a computer and a plan that includes plugins or skills. If you do not see that menu, use Copy the instructions instead.</p>
 </section>
 </div>
 
@@ -169,8 +169,8 @@ ${draft.split("\n\n").map(p => `<p>${esc(p)}</p>`).join("\n")}
 
 <section class="wide points" aria-label="How it works">
 <div><h2>It asks one question at a time</h2><p>It stays with a good detail before it asks for another story.</p></div>
-<div><h2>It leaves out what you name</h2><p>Name a topic, and it is told to keep it out of the questions, the speech and the cue cards.</p></div>
-<div><h2>It writes a short, true speech</h2><p>It is told not to pad. An AI app can still make mistakes, so check each name, date and quote.</p></div>
+<div><h2>You choose what stays out</h2><p>Name a topic, and it is told to keep it out of the questions, the speech and the cue cards.</p></div>
+<div><h2>It starts with your real memories</h2><p>It is told not to pad. An AI app can still make mistakes, so check each name, date and quote.</p></div>
 </section>
 
 <div class="founder">
@@ -287,6 +287,7 @@ write("saved.html", page({
 <button type="button" id="copy-text" class="button">Copy text</button>
 <button type="button" id="download-text" class="button light">Download .txt</button>
 </div>
+<p id="text-note" class="small" hidden>The text includes your answers and story cards. Read it before you share it.</p>
 <p id="status" class="small" role="status"></p>
 <div id="writing"></div>
 <section id="raw">

@@ -108,6 +108,7 @@ blockquote p + p { margin-top: .8em; }
   /* An upload needs a computer, so a phone shows these steps only on request. */
   #install { display: none; }
   #install:target { display: block; }
+  #install .button { background: transparent; color: var(--ink); }
 }
 @media (min-width: 40rem) {
   .wide { padding-inline: 2rem; }

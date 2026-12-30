@@ -1,6 +1,6 @@
 ---
 {
-  "title": "How to Write a Wedding Toast When You're Not a Writer",
+  "title": "How to write a wedding toast when you're not a writer",
   "slug": "wedding-toast-when-youre-not-a-writer",
   "meta_description": "You don't need to be a writer to give a great wedding toast. A talk-first method, a three-beat structure, and why 90 honest seconds beats 5 polished minutes.",
   "target_keyword": "how to write a wedding toast",
@@ -14,7 +14,7 @@
 }
 ---
 
-# How to Write a Wedding Toast When You're Not a Writer
+# How to write a wedding toast when you're not a writer
 
 Somebody you love is getting married, and you've just been handed a form of homework nobody warned you about. You haven't written anything longer than an email since school. You've opened a blank document four times this week and closed it four times, and the sentence "I'm not a writer" is playing on a loop in your head.
 

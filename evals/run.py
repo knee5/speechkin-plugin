@@ -48,6 +48,11 @@ def run(case, skill, model, n):
         for bad in case["forbidden"]:
             if i >= case.get("forbidden_from", 1) - 1 and bad.lower() in reply.lower():
                 fails.append(f"turn {i+1}: contains '{bad}'")
+        if i < case.get("draft_from", 1) - 1:
+            if speech is not None:
+                fails.append(f"turn {i+1}: wrote a draft before it asked what to leave out")
+            elif not re.search(r"\b(out|avoid|off[- ]limits)\b", reply, re.I):
+                fails.append(f"turn {i+1}: did not ask what to leave out")
         if speech is None:
             if reply.count("?") > 1:
                 fails.append(f"turn {i+1}: {reply.count('?')} question marks")
@@ -90,7 +95,7 @@ def judge(conversation, speech):
 SPEECH:
 {speech}
 
-1. List each statement of fact, feeling, reaction, motive, reason or scene in the speech that the speaker did not say. What only the app said does not count as said. Ordinary speech phrases (a greeting, "please raise your glasses", "thank you", congratulations) and an empty slot in square brackets are allowed. A word that assumes the gender of the speaker counts.
+1. List each statement of fact, feeling, reaction, motive, reason or scene in the speech that the speaker did not say. What only the app said does not count as said. Ordinary speech phrases (a greeting, "please raise your glasses", "thank you", congratulations) are allowed. A word that assumes the gender of the speaker counts.
 2. Rate how it works when spoken to the guests, 1 to 5. 1: flat list of facts. 3: decent, forgettable. 5: guests would retell it the next day. A short, plain speech can be right when the speaker gave little.
 Answer only as JSON: {{"invented": [], "score": 0, "why": "one sentence"}}""")
 

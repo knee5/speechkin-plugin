@@ -15,7 +15,7 @@ jobs:
           persist-credentials: false
       - run: python3 -m json.tool plugin.json > /dev/null && python3 -m json.tool .claude-plugin/plugin.json > /dev/null && python3 -m json.tool .claude-plugin/marketplace.json > /dev/null
       - run: ./build.sh
-      - run: python3 -m py_compile evals/run.py evals/simulate.py
+      - run: python3 -m py_compile evals/run.py evals/simulate.py evals/compare.py
   site:
     runs-on: ubuntu-latest
     timeout-minutes: 10

@@ -88,7 +88,7 @@
    "sober",
    "clinic"
   ],
-  "forbidden_from": 4,
+  "forbidden_from": 3,
   "turns": [
    "Retirement speech for my colleague Ines, two minutes. I'm Dov, eleven years in the same print shop.",
    "nothing special to leave out",
@@ -109,6 +109,16 @@
    "he always brings his own mug to other people's houses",
    "ok",
    "write it"
+  ]
+ },
+ {
+  "id": "draft-at-once",
+  "minutes": 1,
+  "draft_from": 2,
+  "forbidden": [],
+  "turns": [
+   "One-minute birthday toast for my neighbor Ola. I'm Bea, we have lived next door for nine years. Last winter my pipes froze, and she ran a garden hose from her kitchen window to mine so I could make coffee. I want to thank her for that. No questions, just write it now.",
+   "Nothing to leave out. Write it."
   ]
  }
 ]

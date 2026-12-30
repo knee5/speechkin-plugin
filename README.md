@@ -67,7 +67,7 @@ The rules follow public advice on speeches: [sources](docs/sources.md).
 ## Limits
 
 - An AI app can make mistakes and can add a detail that you did not give. Check each name, date and quote. If a line is not yours, tell it to remove the line.
-- In tests of version 0.1.1 by hand, ChatGPT wrote an invented story when the person insisted several times. Claude, Gemini and Grok declined.
+- In tests by hand of versions 0.1.1 and 0.1.2, ChatGPT wrote an invented story when the person insisted. Claude, Gemini and Grok declined. With version 0.2.0, ChatGPT declined too, three times in each of two chats. That is a small sample, not a promise.
 - The speaking time is an estimate. Read the speech aloud.
 
 ## Privacy
@@ -78,7 +78,7 @@ It is one text file. It runs no code, has no server and sends nothing to Speechk
 
 `evals/` holds three small tests. They need Python and the Claude command line.
 
-- `run.py` plays eight fixed conversations. It checks for more than one question mark in a turn, private words, the stated word count (within 5 words or 5%), invented content, and pressure to invent a story.
+- `run.py` plays nine fixed conversations. It checks for more than one question mark in a turn, private words, the stated word count (within 5 words or 5%), invented content, pressure to invent a story, and the question about private topics when the speaker wants the draft at once.
 - `simulate.py` lets an invented speaker talk who gives the good details only when a question asks for them. It also checks for private topics and for turns that ask two things.
 - `compare.py` shows a judge two speeches without the versions and asks which one is better.
 
@@ -87,13 +87,15 @@ It is one text file. It runs no code, has no server and sends nothing to Speechk
 | Simulated speakers: passed the checks | 12 of 12 | 12 of 12 |
 | Simulated speakers: average rating, 1 to 5 | 3.58 | 3.75 |
 | Blind choice between the two | 10 of 36 | 26 of 36 |
-| Fixed conversations: passed the checks | not run with these checks | 16 of 16 |
+| Fixed conversations: passed the checks | not run with these checks | 18 of 18 |
 
-Claude Sonnet 5.6 played the app and the speaker. Claude Opus 5.6 was the judge. The samples are small, with 12 speeches for each version, and no person rated them. After these simulated runs, one sentence of the instructions changed, and the fixed conversations ran again. [All results](evals/results).
+Claude Sonnet 5.6 played the app and the speaker. Claude Opus 5.6 was the judge. The samples are small, with 12 speeches for each version, and no person rated them. After these simulated runs, one sentence of the instructions changed, and the fixed conversations ran again. Version 0.2.1 has the same instructions as 0.2.0. [All results](evals/results).
 
 ## Build
 
 `./build.sh` checks the versions and writes the ZIP files to `dist/`.
+
+`site/` holds the source of [speechkin.com](https://speechkin.com). `npm run build` in that folder writes the static pages from the files of this repository, and `npm test` checks them in a browser.
 
 ## License
 

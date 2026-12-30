@@ -1,6 +1,6 @@
 ---
 {
-  "title": "What to Say in a Wedding Speech About Someone You Love (When Words Feel Too Small)",
+  "title": "What to say in a wedding speech about someone you love (when words feel too small)",
   "slug": "what-to-say-in-a-wedding-speech",
   "meta_description": "When you love someone too much to sum them up: how to prove love instead of describing it, find the one moment that contains them, and say the plain thing once.",
   "target_keyword": "what to say in a wedding speech",
@@ -14,7 +14,7 @@
 }
 ---
 
-# What to Say in a Wedding Speech About Someone You Love (When Words Feel Too Small)
+# What to say in a wedding speech about someone you love (when words feel too small)
 
 Here's a cruel little paradox of wedding speeches: the more you love someone, the harder they are to write about. Handed a mic for an acquaintance, you'd produce three pleasant paragraphs in ten minutes. But this is your person: your brother, your sister, your best friend of twenty years, your kid. And every sentence you type feels like a crime of understatement. "She's amazing." She is not *amazing*. Hotel breakfast buffets are amazing. She's your person, and there isn't a word big enough, and the wedding is in nine days.
 

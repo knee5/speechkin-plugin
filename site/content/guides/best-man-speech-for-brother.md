@@ -1,6 +1,6 @@
 ---
 {
-  "title": "Best Man Speech for Your Brother: Structure, Example Lines, and the Stories to Leave Out",
+  "title": "Best man speech for your brother: structure, example lines, and the stories to leave out",
   "slug": "best-man-speech-for-brother",
   "meta_description": "How to write a best man speech for your brother: a structure that works, example openings and toasts, three tests for every story, and what never to include.",
   "target_keyword": "best man speech for brother",
@@ -14,7 +14,7 @@
 }
 ---
 
-# Best Man Speech for Your Brother: Structure, Example Lines, and the Stories to Leave Out
+# Best man speech for your brother: structure, example lines, and the stories to leave out
 
 Most best men have to dig for material. You have the opposite problem: thirty years of it, most of it inadmissible. You didn't meet the groom at university or through work. You were issued him at birth. You know where every body is buried, because you helped bury most of them.
 
