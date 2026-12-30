@@ -52,8 +52,13 @@ function refresh() {
   return queue;
 }
 
+async function latest() {
+  let last;
+  do await (last = refresh()); while (last !== queue); // A change during the read asks for one more.
+}
+
 $("copy-text").addEventListener("click", async () => {
-  await refresh();
+  await latest();
   const text = exportText(shown);
   if (!text) return;
   try {
@@ -64,12 +69,12 @@ $("copy-text").addEventListener("click", async () => {
   }
 });
 $("download-text").addEventListener("click", async () => {
-  await refresh();
+  await latest();
   const text = exportText(shown);
   if (text) download(text, "speechkin.txt");
 });
 $("download-raw").addEventListener("click", async () => {
-  await refresh();
+  await latest();
   if (shown.raw !== null) download(shown.raw, "speechkin-saved-data.txt");
 });
 

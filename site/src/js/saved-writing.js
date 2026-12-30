@@ -62,7 +62,7 @@ const AMBIGUOUS_WORDS = new Set((
 
 // These can name a topic also in an answer that says "no": "No work", "Don't mention Hope".
 const TOPIC_WORDS = new Set(["hope", "work", "people", "person"]);
-const NAMES_LIKE_FILLERS = new Set(["don", "will"]);
+const NAMES_LIKE_FILLERS = new Set(["don", "will", "may"]);
 
 // An answer with one of these is a "no", unless another word names a topic.
 const PLAIN_NO = /\b(?:no (?:boundaries|limits)|all clear|open book|fair game|does not matter|n\/a)\b/g;
@@ -115,11 +115,11 @@ function topicsOf(session) {
   // A free answer can be a plain "no". A topic that the earlier website recorded never is.
   const free = resolved ? "" : answer ?? "";
   const saidNo = NO_TOPIC.test(plain(free));
-  const named = plain(free).replace(PLAIN_NO, "").trim() ? free.split(/[.!?,;\n]|\band\b|\bor\b/i) : [];
-  const names = new Set(named.flatMap(part => [...namesIn(part)].filter(name => !words(part)[0].startsWith(name) || words(part).length === 1)));
+  const named = words(plain(free).replace(PLAIN_NO, "")).length ? free.split(/[.!?,;\n]|\band\b|\bor\b/i) : [];
+  const names = new Set(named.flatMap(part => [...namesIn(part)].filter(name => name !== words(part)[0] || words(part).length === 1 || NAMES_LIKE_FILLERS.has(name))));
   const fromAnswer = named.filter(part => words(part).length && (!saidNo
     || words(part).some(word => isDistinctive(word) || TOPIC_WORDS.has(word) || (names.has(word) && !NO_TOPIC.test(word)))));
-  return { topics: [...(resolved ? active(resolution.topics) : []), ...active(fromAnswer), ...active(session.engineState?.offLimits)], active, allowed };
+  return { topics: [...(resolved ? active(resolution.topics) : []), ...active(fromAnswer), ...active(strictRecord(session.engineState).offLimits)], active, allowed };
 }
 
 // One word of a topic is enough to hide a text. That can hide too much, and
@@ -274,14 +274,18 @@ function describe(session, inheritedSources, raw) {
       if (!found.length || !found.every(topic => allowed.has(topicKey(topic)))) hiddenCards.add(id);
     }
   }
-  for (const card of cards) if (matchesTopic(sourceOf(card))) hiddenCards.add(card.id);
-
-  // The words of a hidden card or answer stay closed wherever they come back.
-  const hiddenTexts = [
-    ...strictList(hidden.transcript).filter(entry => entry.turn.role === "speaker").map(entry => entry.turn.utterance),
-    ...[...quarantined, ...cards.filter(card => hiddenCards.has(card.id))].flatMap(card => [card.anecdote, ...strictList(card.rawQuotes)]),
-  ].filter(hasText).map(topicKey).filter(key => key.length >= 8);
-  const isPrivate = value => matchesTopic(value) || hiddenTexts.some(key => ` ${topicKey(value)} `.includes(` ${key} `));
+  // The words of a hidden card or answer stay closed wherever they come back, also in another card.
+  const hiddenTexts = strictList(hidden.transcript).filter(entry => entry.turn.role === "speaker").map(entry => entry.turn.utterance);
+  const isPrivate = value => matchesTopic(value) || hiddenTexts.filter(hasText).map(topicKey)
+    .some(key => key.length >= 8 && ` ${topicKey(value)} `.includes(` ${key} `));
+  const hideWords = card => hiddenTexts.push(card.anecdote, strictRecord(card.speakerEdits).anecdote, ...strictList(card.rawQuotes));
+  quarantined.forEach(hideWords);
+  let open = cards;
+  for (let next; ; open = next) {
+    next = open.filter(card => !hiddenCards.has(card.id) && !isPrivate(sourceOf(card)));
+    if (next.length === open.length) break;
+    for (const card of open) if (!next.includes(card)) { hiddenCards.add(card.id); hideWords(card); }
+  }
 
   const isHeld = (speech, title, matches, provenance, quotes) => isPrivate([title, speech].filter(hasText).join("\n"))
     || active(matches).length > 0
@@ -303,7 +307,6 @@ function describe(session, inheritedSources, raw) {
     const edits = strictRecord(card.speakerEdits);
     const cardText = [card.title, edits.anecdote ?? card.anecdote, edits.trait ?? card.trait, edits.theme ?? card.theme]
       .map(text).filter(Boolean).join("\n");
-    if (cardText && isPrivate(cardText)) hiddenCards.add(card.id);
     if (cardText && card.status !== "discarded" && !hiddenCards.has(card.id)) cardTexts.push(cardText);
   }
 

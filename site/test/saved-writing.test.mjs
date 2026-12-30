@@ -72,7 +72,7 @@ test("topics match other forms of the word, names and related words", async () =
 test("a plain no is not a topic", async () => {
   for (const answer of [
     "No", "Nope.", "Nothing, use everything.", "No, I'm good", "Nothing comes to mind", "we’re fine", "I am not sure", "I don't think so",
-    "Not that I can think of", "No, it's all fine, thanks!", "Can't think of anything", "Everything's okay to use", "You can use whatever you like", "n/a", "Whatever comes up is fine", "Nah, all good", "No boundaries", "All clear", "Open book", "Fair game", "Doesn't matter", "No limits!",
+    "Not that I can think of", "No, it's all fine, thanks!", "Can't think of anything", "Everything's okay to use", "You can use whatever you like", "n/a", "Whatever comes up is fine", "Nah, all good", "No boundaries", "All clear", "Open book", "Fair game", "Doesn't matter", "No limits!", "No boundaries.", "All clear!", "N/A.", "Doesn't matter.",
   ]) {
     const result = await read({ draft: "I'm Dan's best man, and I don't mind.", answers: { "off-limits": answer, story: "We're sure it's a lake." } });
     assert.equal(result.state, "readable", answer);
@@ -254,6 +254,7 @@ test("names count in a sentence with a no, and when they look like small words",
   for (const [answer, draft] of [
     ["Don't mention Hope", "Hope danced all night."], ["No work", "He is always at work."], ["Don", "Don brought the flowers."],
     ["Please leave out Will", "Then Will walked in."], ["Nothing. Except Don", "Don brought the flowers."],
+    ["Don should not be mentioned", "Don arrived early."], ["Will should not be mentioned", "Will arrived early."], ["May should not be mentioned", "May arrived early."],
   ]) assert.match((await read({ draft, answers: { "off-limits": answer } })).shown, /held back/, answer);
   for (const [topic, draft] of [
     ["Uncle Don", "Don brought the flowers."], ["his ex Will", "Will walked in."], ["Don Alvarez", "Then Don sang."],
@@ -292,10 +293,25 @@ test("a hidden card stays closed beside an active copy, and its words in an answ
 test("a damaged privacy record closes the page", async () => {
   for (const damage of [
     { offLimitsQuarantine: "damaged" }, { offLimitsQuarantine: { storyCards: "damaged" } }, { offLimitsQuarantine: { storyCards: [null] } }, { offLimitsQuarantine: { transcript: 7 } },
-    { offLimitsAllowed: "Hope" }, { draftOffLimitsMatches: "Hope" }, { draftOffLimitsCardIds: 1 }, { draftProvenance: "one" }, { draftVariants: [{ speech: "Two.", offLimitsCardMatches: {} }] },
+    { engineState: "damaged" }, { offLimitsAllowed: "Hope" }, { draftOffLimitsMatches: "Hope" }, { draftOffLimitsCardIds: 1 }, { draftProvenance: "one" }, { draftVariants: [{ speech: "Two.", offLimitsCardMatches: {} }] },
   ]) assert.equal((await read({ draft: "A blue canoe.", ...damage })).state, "unreadable", JSON.stringify(damage));
   const { raw, rows } = withOverlay("The newer speech.");
   const key = OVERLAY_PREFIX + "latest";
   const damaged = JSON.stringify({ ...JSON.parse(rows[key]), inheritedSourceQuarantine: "damaged" });
   assert.equal((await read(raw, { ...rows, [key]: damaged })).state, "unreadable");
+});
+
+test("a card with the words of a hidden card or answer closes its drafts too", async () => {
+  const said = "He left before the cake.";
+  for (const offLimitsQuarantine of [
+    { storyCards: [{ index: 0, card: { id: "one", title: "Old", anecdote: said }, topics: ["divorce"] }] },
+    { storyCards: [{ index: 0, card: { id: "one", title: "Old", anecdote: "x", speakerEdits: { anecdote: said } }, topics: ["divorce"] }] },
+    { transcript: [{ index: 0, turn: { role: "speaker", utterance: said }, topics: ["divorce"] }] },
+  ]) {
+    const result = await read({
+      engineState: { offLimits: ["divorce"] }, storyCards: [{ id: "two", title: "Party", anecdote: said }],
+      offLimitsQuarantine, draft: "A blue canoe.", draftProvenance: [{ paragraph: 1, cardIds: ["two"] }],
+    });
+    assert.doesNotMatch(result.shown, /canoe|cake/);
+  }
 });
