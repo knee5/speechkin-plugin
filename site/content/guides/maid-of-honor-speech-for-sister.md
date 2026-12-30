@@ -1,6 +1,6 @@
 ---
 {
-  "title": "How to Write a Maid of Honor Speech for Your Sister (When You Have 25 Years of Material)",
+  "title": "How to write a maid of honor speech for your sister (when you have 25 years of material)",
   "slug": "maid-of-honor-speech-for-sister",
   "meta_description": "Writing a maid of honor speech for your sister? A structure that works, example openings, the questions that surface your best stories, and what to cut.",
   "target_keyword": "maid of honor speech for sister",
@@ -14,7 +14,7 @@
 }
 ---
 
-# How to Write a Maid of Honor Speech for Your Sister (When You Have 25 Years of Material)
+# How to write a maid of honor speech for your sister (when you have 25 years of material)
 
 If you're staring at a blank page right now, it's not because you have nothing to say about your sister. It's because you have everything to say. Decades of shared bedrooms, sweaters borrowed without asking, whispered fights at Thanksgiving, the specific laugh she does when you're both about to get in trouble, and you're supposed to compress all of it into four minutes, in front of her boss, without ugly-crying into a microphone.
 

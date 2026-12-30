@@ -8,10 +8,10 @@ const boundary = { "off-limits": "divorce" };
 const held = "We talked about the divorce.";
 
 // Offers getItem only, so a write would throw and end as "unreadable".
-async function read(session, rows = {}) {
+async function read(session, rows = {}, now = undefined) {
   const raw = typeof session === "string" ? session : JSON.stringify(session);
   const stored = { [SESSION_KEY]: raw, ...rows };
-  const result = await readSavedWriting({ getItem: key => stored[key] ?? null });
+  const result = await readSavedWriting({ getItem: key => stored[key] ?? null }, now);
   return { ...result, stored: raw, shown: JSON.stringify([result.sections, result.notices]) };
 }
 
@@ -100,11 +100,12 @@ test("notes below a full speech stay out of its download", async () => {
   assert.deepEqual(sections.map(({ heading, notesOnly }) => [heading, Boolean(notesOnly)]), [["Your draft", false], ["Your answers", true], ["Your story cards", true]]);
 });
 
+const CREATED = Date.now() - 1000;
 function withOverlay(draft, revision = "v1") {
-  const raw = JSON.stringify({ sessionRevision: "v1", createdAt: 1, answers: boundary, draft: "Original." }) + "\r\n";
-  const baseIdentity = `v1:${revision}:1:${createHash("sha256").update(raw).digest("hex")}`;
+  const raw = JSON.stringify({ sessionRevision: "v1", createdAt: CREATED, answers: boundary, draft: "Original." }) + "\r\n";
+  const baseIdentity = `v1:${revision}:${CREATED}:${createHash("sha256").update(raw).digest("hex")}`;
   const link = { version: 1, baseIdentity, operationId: "latest", overlayRevision: "revision" };
-  const overlay = JSON.stringify({ ...link, baseCreatedAt: 1, fields: { draft }, clearRehearsal: true }, null, 2);
+  const overlay = JSON.stringify({ ...link, baseCreatedAt: CREATED, fields: { draft }, clearRehearsal: true }, null, 2);
   return { raw, overlay, rows: { [POINTER_KEY]: JSON.stringify(link), [OVERLAY_PREFIX + "latest"]: overlay } };
 }
 
@@ -122,4 +123,116 @@ test("a stale newer row does not replace the saved draft", async () => {
   const result = await read(raw, rows);
   assert.equal(result.sections[0].text, "Original.");
   assert.equal(result.raw, raw);
+});
+
+/* ---- The 30-day limit of the earlier website ---- */
+
+const DAY = 86_400_000;
+const NOW = 1_800_000_000_000;
+
+for (const [name, createdAt] of [
+  ["30 days old", NOW - 30 * DAY], ["a year old", NOW - 365 * DAY], ["from the future", NOW + DAY], ["with a damaged date", "yesterday"], ["with an empty date", null],
+]) {
+  test(`writing ${name} stays closed, also in the raw file`, async () => {
+    const result = await read({ createdAt, draft: "A blue canoe.", answers: { first: "At the lake." } }, {}, NOW);
+    assert.equal(result.state, "expired");
+    assert.deepEqual([result.sections, result.raw], [[], null]);
+    assert.match(result.notices.join(" "), /30 days/);
+  });
+}
+
+test("writing inside the limit, or from before dates were saved, opens", async () => {
+  for (const createdAt of [NOW - 30 * DAY + 1, NOW, undefined]) {
+    assert.equal((await read({ createdAt, draft: "A blue canoe." }, {}, NOW)).state, "readable", String(createdAt));
+  }
+});
+
+/* ---- Recorded privacy choices ---- */
+
+const recorded = topic => [
+  { engineState: { offLimits: [topic] } },
+  { answers: { "off-limits": `Leave out ${topic}`, }, offLimitsResolution: { answer: `Leave out ${topic}`, intent: "boundary", topics: [topic] } },
+];
+
+test("a recorded topic counts, also when it is a common word", async () => {
+  for (const [topic, text] of [
+    ["Hope", "Hope danced all night."], ["Work", "He is always at work."], ["his work", "He hated his work."], ["Will", "Then Will arrived."],
+    ["Hope Alvarez", "Hope danced all night."], ["the other one", "She chose the other one."], ["his kind words", "Such kind people."],
+  ]) {
+    for (const session of recorded(topic)) {
+      const result = await read({ ...session, draft: text, answers: { ...session.answers, story: text }, storyCards: [{ ...card, anecdote: text }] });
+      assert.equal(result.state, "unreadable", topic);
+      assert.ok(!result.shown.includes(text), topic);
+      assert.match(result.notices.join(" "), /draft was held back/);
+    }
+  }
+});
+
+test("a one-word answer is a topic, also when it is a common word", async () => {
+  for (const topic of ["Hope", "Work.", "his work", "Hope and Carla"]) {
+    const result = await read({ draft: "Hope left work early.", answers: { "off-limits": topic } });
+    assert.match(result.shown, /held back/, topic);
+  }
+});
+
+test("a recorded finding holds a draft back when no topic can be read", async () => {
+  const draft = "A blue canoe.";
+  const source = { draftProvenance: [{ paragraph: 1, cardIds: ["one"] }] };
+  for (const finding of [
+    { draftOffLimitsMatches: ["Hope"] },
+    { ...source, draftOffLimitsCardIds: ["one"] },
+    { ...source, draftOffLimitsCardMatches: [{ cardId: "one", topics: ["Hope"], checkedTopics: ["Hope"] }] },
+  ]) {
+    const result = await read({ draft, storyCards: [card], ...finding });
+    assert.match(result.shown, /held back/, JSON.stringify(finding));
+    assert.ok(!result.shown.includes(draft));
+  }
+});
+
+test("a topic the speaker allowed again hides nothing", async () => {
+  const result = await read({
+    draft: "Hope danced.", engineState: { offLimits: ["Hope"] }, offLimitsAllowed: ["Hope"], draftOffLimitsMatches: ["Hope"],
+    storyCards: [card], draftProvenance: [{ paragraph: 1, cardIds: ["one"] }], draftOffLimitsCardIds: ["one"],
+    draftOffLimitsCardMatches: [{ cardId: "one", topics: ["Hope"], checkedTopics: ["Hope"] }],
+  });
+  assert.equal(result.state, "readable");
+});
+
+test("a draft from a card that this page hides is held back", async () => {
+  const cards = { answers: boundary, storyCards: [{ ...card, anecdote: held }] };
+  const uses = { provenance: [{ paragraph: 1, cardIds: ["one"] }] };
+  const quotes = { quotesUsed: [{ cardId: "one", quote: "Two." }] };
+  for (const session of [
+    { draft: "A blue canoe.", draftProvenance: uses.provenance }, { draft: "A blue canoe.", draftQuotesUsed: quotes.quotesUsed },
+    { draftVariants: [{ label: "Warm", speech: "A blue canoe.", ...uses }] }, { draftVariants: [{ label: "Warm", speech: "A blue canoe.", ...quotes }] },
+  ]) assert.doesNotMatch((await read({ ...cards, ...session })).shown, /canoe/);
+});
+
+test("each saved style keeps its own findings", async () => {
+  for (const finding of [
+    { offLimitsMatches: ["Hope"] }, { offLimitsCardIds: ["one"] }, { offLimitsCardMatches: [{ cardId: "one", topics: ["Hope"], checkedTopics: ["Hope"] }] },
+  ]) {
+    const variant = { label: "Warm", speech: "A blue canoe.", provenance: [{ paragraph: 1, cardIds: ["one"] }], ...finding };
+    const result = await read({ draft: "Two paddles.", storyCards: [card], draftVariants: [variant] });
+    assert.doesNotMatch(result.shown, /canoe/, JSON.stringify(finding));
+    assert.match(result.shown, /held back/);
+  }
+});
+
+test("an answer that the earlier website hid stays hidden", async () => {
+  const text = "He left before the cake.";
+  const result = await read({
+    answers: { ...boundary, story: text }, draft: "A blue canoe.",
+    offLimitsQuarantine: { transcript: [{ index: 0, turn: { role: "speaker", utterance: text }, topics: ["divorce"] }] },
+  });
+  assert.doesNotMatch(result.shown, /cake/);
+  assert.match(result.shown, /Some answers are hidden/);
+});
+
+test("damaged writing is not taken for no writing", async () => {
+  for (const session of [{ draft: 42 }, { answers: { first: ["At the lake."] } }, { storyCards: [{ ...card, title: 1, anecdote: 2, trait: 3, theme: 4 }] }]) {
+    const result = await read(session);
+    assert.equal(result.state, "unreadable", JSON.stringify(session));
+    assert.equal(result.raw, result.stored);
+  }
 });

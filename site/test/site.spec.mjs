@@ -67,7 +67,7 @@ test("downloads are the files of the repository build", async ({ request }) => {
 test("old addresses still lead somewhere", async ({ request }) => {
   for (const [from, to] of [
     ["/interview", "/saved"], ["/draft", "/saved"], ["/cards", "/saved"], ["/account", "/"], ["/sign-in", "/"],
-    ["/auth/callback", "/"], ["/rehearse", "/"], ["/rehearse/podium", "/"], ["/keepsake/speech", "/"], ["/restore", "/"], ["/welcome", "/"],
+    ["/auth/callback", "/"], ["/rehearse", "/saved"], ["/rehearse/podium", "/saved"], ["/keepsake/speech", "/saved"], ["/restore", "/saved"], ["/welcome", "/"],
   ]) {
     const response = await request.get(from, { maxRedirects: 0 });
     expect([response.status(), response.headers().location], from).toEqual([308, to]);
@@ -209,6 +209,50 @@ test("the text stays when another tab clears the saved row", async ({ page, cont
   await page.waitForTimeout(200);
   await expect(page.getByText("My last copy.")).toBeVisible();
   await expect(page).toHaveURL("/saved");
+});
+
+test("an open page withholds a draft that another tab makes private", async ({ page, context }) => {
+  const draft = "A blue canoe.";
+  const other = await context.newPage();
+  await other.goto("/privacy");
+  const put = session => other.evaluate(([key, raw]) => localStorage.setItem(key, raw), [key, JSON.stringify(session)]);
+  await put({ draft });
+  await page.goto("/saved");
+  await expect(page.getByText(draft)).toBeVisible();
+  await put({ draft, engineState: { offLimits: ["canoe"] } });
+  await expect(page.getByText(/draft was held back/)).toBeVisible();
+  await expect(page.getByText(draft)).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Copy text" })).toBeHidden();
+  await expect(page.getByRole("button", { name: "Download .txt" })).toBeHidden();
+});
+
+test("a draft that passes the limit while the page is open is not exported", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-30T12:00:00Z") });
+  await save(page, JSON.stringify({ createdAt: Date.parse("2026-12-01T12:00:00Z"), draft: "A blue canoe." }));
+  await page.goto("/saved");
+  await expect(page.getByText("A blue canoe.")).toBeVisible();
+  await page.clock.setFixedTime(new Date("2027-01-01T12:00:00Z"));
+  await page.getByRole("button", { name: "Download .txt" }).click();
+  await expect(page.getByText(/30 days/)).toBeVisible();
+  await expect(page.getByText("A blue canoe.")).toHaveCount(0);
+});
+
+test("writing past the 30-day limit is closed, and nothing is deleted", async ({ page }) => {
+  const raw = JSON.stringify({ createdAt: Date.now() - 31 * 86_400_000, draft: "A blue canoe." });
+  await save(page, raw);
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: "Saved writing" })).toBeHidden();
+  await page.goto("/saved");
+  await expect(page.getByText(/30 days/)).toBeVisible();
+  await expect(page.getByText("A blue canoe.")).toHaveCount(0);
+  await expect(page.locator("#saved").getByRole("button")).toHaveCount(0);
+  await expectUntouched(page, raw);
+});
+
+test("a text file with answers and story cards says so", async ({ page }) => {
+  await save(page, JSON.stringify({ answers: { first: "At the lake." } }));
+  await page.goto("/saved");
+  await expect(page.getByText(/includes your answers and story cards/)).toBeVisible();
 });
 
 test("the deployment settings name the build that these tests ran", () => {

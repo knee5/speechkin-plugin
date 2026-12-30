@@ -1,6 +1,6 @@
 ---
 {
-  "title": "Funny Maid of Honor Speech Ideas That Don't Roast the Bride",
+  "title": "Funny maid of honor speech ideas that don't roast the bride",
   "slug": "funny-maid-of-honor-speech-ideas",
   "meta_description": "Five kinds of wedding-safe funny that actually land, with example lines, plus the jokes to skip and how to end on sincerity. No roasting required.",
   "target_keyword": "funny maid of honor speech ideas",
@@ -14,7 +14,7 @@
 }
 ---
 
-# Funny Maid of Honor Speech Ideas That Don't Roast the Bride
+# Funny maid of honor speech ideas that don't roast the bride
 
 You want the room laughing. You've googled around, and everything is either a listicle of "50 hilarious maid of honor jokes" that plenty of other maids of honor have already read from the same page, or roast material that would end a fifteen-year friendship in four minutes.
 
