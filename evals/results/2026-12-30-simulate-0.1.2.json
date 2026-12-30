@@ -1,0 +1,110 @@
+[
+ {
+  "speaker": "best-man",
+  "run": 1,
+  "score": 4,
+  "words": 103,
+  "turns": 11,
+  "fails": [],
+  "why": "The burned garlic bread story builds cleanly to Maya's quoted line and the yearly on-purpose reveal, which guests would remember, though the closing lines about loyalty and Maya being great are generic and the ending doesn't tie back to the bread."
+ },
+ {
+  "speaker": "best-man",
+  "run": 2,
+  "score": 3,
+  "words": 76,
+  "turns": 8,
+  "fails": [],
+  "why": "The burned garlic bread and Dan scraping it at the sink with his back turned make one vivid, funny image, but the speech never links it to the loyal-friend line or to Maya, so it ends on generic praise and is pleasant rather than memorable."
+ },
+ {
+  "speaker": "best-man",
+  "run": 3,
+  "score": 3,
+  "words": 87,
+  "turns": 9,
+  "fails": [],
+  "why": "The burned garlic bread scene is vivid and the closing line about the burned piece lands warmly, but 'Dan is a loyal friend, and Maya is great' is flat and unsupported by the story, so the speech is pleasant and honest but slight."
+ },
+ {
+  "speaker": "retirement-boss",
+  "run": 1,
+  "score": 4,
+  "words": 65,
+  "turns": 7,
+  "fails": [],
+  "why": "The pudding scene and the line \"Now it was never here\" are vivid, funny and easy to retell, and the speech stays true to what the speaker said, though the closing \"always there for people, a total rock\" is generic and the whole is very brief."
+ },
+ {
+  "speaker": "retirement-boss",
+  "run": 2,
+  "score": 3,
+  "words": 78,
+  "turns": 7,
+  "fails": [],
+  "why": "The pudding-in-the-supply-room story is vivid, funny and true to what the speaker said, but the speech stops right after it with a generic 'total rock' line, never mentions the retirement, and runs far short of two minutes."
+ },
+ {
+  "speaker": "retirement-boss",
+  "run": 3,
+  "score": 4,
+  "words": 82,
+  "turns": 9,
+  "fails": [],
+  "why": "The pudding scene, Gloria's one-line quote and the callback of bringing pudding to new nurses are vivid and retellable, though the generic \"always there for people, she's just a rock\" line explains the moment flatly and the ending is abrupt."
+ },
+ {
+  "speaker": "grandpa-eulogy",
+  "run": 1,
+  "score": 4,
+  "words": 91,
+  "turns": 8,
+  "fails": [],
+  "why": "Every line comes from the speaker, and the wet slippers, the kept secret and the closing turn of putting tomatoes on the steps themselves make a story guests would remember, though the whistling anecdote opens abruptly and stays unconnected to the rest."
+ },
+ {
+  "speaker": "grandpa-eulogy",
+  "run": 2,
+  "score": 4,
+  "words": 59,
+  "turns": 8,
+  "fails": [],
+  "why": "The concrete images of night-time tomatoes, wet slippers and the whistling old lady lead to a quiet, moving last line about carrying on his habit, though the hedged \"I guess\" and the abrupt jump to the train keep it from being fully memorable."
+ },
+ {
+  "speaker": "grandpa-eulogy",
+  "run": 3,
+  "score": 4,
+  "words": 55,
+  "turns": 10,
+  "fails": [],
+  "why": "The plain, true details build quietly from Otto's secret tomatoes to the speaker leaving their own this August, an ending guests would remember, though the whistling moment sits a little apart and the 'I guess that's kind of him all over' line is slightly loose."
+ },
+ {
+  "speaker": "mom-60",
+  "run": 1,
+  "score": 3,
+  "words": 37,
+  "turns": 9,
+  "fails": [],
+  "why": "The freezer-label secret and the \"Until today\" reveal give it one real laugh, but the overwork line is stated flatly and never connects to the joke, and the ending is a generic birthday wish, so it is pleasant and honest but slight."
+ },
+ {
+  "speaker": "mom-60",
+  "run": 2,
+  "score": 3,
+  "words": 54,
+  "turns": 8,
+  "fails": [],
+  "why": "Every line comes from the speaker, and the chocolate cake reveal and 25-year secret are charming, but the flat telling, the hedging \"I think\" and the abrupt \"she caught me out\" blunt the punchline, so it lands as a pleasant quick toast rather than one guests would retell."
+ },
+ {
+  "speaker": "mom-60",
+  "run": 3,
+  "score": 4,
+  "words": 56,
+  "turns": 8,
+  "fails": [],
+  "why": "The mislabeled freezer, the \"liver\" that was really chocolate cake, and the 25-year secret broken \"until today\" make a short, funny, true story that guests would remember, though the lines are a little clipped and it ends without a warm word about her."
+ }
+]

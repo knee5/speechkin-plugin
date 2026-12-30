@@ -1,7 +1,11 @@
 {
   "name": "speechkin",
   "displayName": "Speechkin",
-  "version": "0.1.2",
-  "author": { "name": "Speechkin" },
-  "description": "Turn your memories into a speech in your own words, with an estimated speaking time and cue cards."
+  "version": "0.2.0",
+  "description": "Turn your memories into a speech in your own words, with an estimated speaking time and cue cards.",
+  "author": { "name": "Speechkin", "url": "https://speechkin.com" },
+  "homepage": "https://speechkin.com",
+  "repository": "https://github.com/knee5/speechkin-plugin",
+  "license": "MIT",
+  "keywords": ["speech", "toast", "eulogy", "wedding", "retirement", "birthday"]
 }

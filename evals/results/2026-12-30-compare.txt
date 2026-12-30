@@ -1,0 +1,6 @@
+A = 0.1.2, B = 0.2.0
+best-man {'A': 3, 'B': 6, 'tie': 0}
+retirement-boss {'A': 5, 'B': 4, 'tie': 0}
+grandpa-eulogy {'A': 2, 'B': 7, 'tie': 0}
+mom-60 {'A': 0, 'B': 9, 'tie': 0}
+total {'A': 10, 'B': 26, 'tie': 0}

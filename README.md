@@ -1,40 +1,99 @@
+<img src="assets/icon.png" width="72" alt="">
+
 # Speechkin
 
-Speechkin helps you write a wedding toast, eulogy, retirement speech, or birthday speech in the AI chat app you already use. It asks you one short question at a time, listens to your memories, and shapes them into a speech in your own words. You also get an estimated speaking time and numbered cue cards.
+**You remember the moment. Speechkin helps you tell it.**
 
-It is free. It is one text file of instructions: [`skills/write-speech/SKILL.md`](skills/write-speech/SKILL.md). It runs no code, connects to no server, and sends nothing to Speechkin. Your chat stays in the app you choose, under the rules of that app.
+Speechkin is a free set of instructions for the AI app you already use: ChatGPT, Claude, Gemini or Grok. It interviews you, one short question at a time, and turns your answers into a wedding toast, a eulogy, a retirement speech or a birthday speech. You get a word count, a speaking time and cue cards.
+
+## What it does
+
+In a test, an invented speaker remembered that a school lunch marked “liver” was really a chocolate cake. Speechkin asked: “What happened when you found out it was cake?” The draft, word for word:
+
+> Mom, you label everything in your freezer with the wrong names so nobody eats it.
+>
+> And there was the time I defrosted some "liver" for a school lunch, and it turned out to be your chocolate cake.
+>
+> You stood in the door and said, "So now you know. You tell nobody."
+>
+> Then you got two forks.
+>
+> Mom, I kept your secret for 25 years, until today.
+>
+> Happy birthday.
+
+Read the [full conversation](examples/birthday.md), or [drafts before and after, with one that is still weak](examples/before-and-after.md).
+
+## Try it without an install
+
+Open [`SKILL.md`](skills/write-speech/SKILL.md), press the copy button of GitHub, and paste the text into a new chat in any AI app. It starts with its first question.
 
 ## Install
 
-Download the file for your app from the [latest release](https://github.com/knee5/speechkin-plugin/releases/latest).
+Download the file for your app from the [latest release](https://github.com/knee5/speechkin-plugin/releases/latest). The upload needs a computer, and not all plans include it.
 
-| App | File | Steps |
-|---|---|---|
-| ChatGPT | `speechkin-chatgpt.zip` | Open **Plugins**. Choose **Add**, then **Upload plugin archive**. Choose **Add plugin**, then **Connect**. Start a new chat and type `@Speechkin`. |
-| Claude | `speechkin-claude.zip` | Open **Plugins**. Choose **Add**, then **Upload plugin**. |
-| Gemini | `speechkin-skill.zip` | Open **Customize**, then **Skills**. Choose **Create**, then **Upload**. |
-| Grok | `speechkin-skill.zip` | Open **Skills**. Choose **New Skill**, then **Upload skill file**. |
+**ChatGPT** · `speechkin-chatgpt.zip`
+1. Open **Plugins**, choose **Add**, then **Upload plugin archive**.
+2. Choose **Add plugin**, then **Connect**.
+3. In a new chat, type `@Speechkin` and say which speech you need.
 
-In Claude Code:
+**Claude** · `speechkin-claude.zip`
+1. Open **Plugins**, choose **Add**, then **Upload plugin**.
+2. In a new chat, say which speech you need.
 
+**Claude Code**
 ```
 claude plugin marketplace add knee5/speechkin-plugin
 claude plugin install speechkin@speechkin
 ```
 
-If your app or plan has no upload button, copy the text of [`SKILL.md`](skills/write-speech/SKILL.md) into a new chat as your first message.
+**Gemini** · `speechkin-skill.zip`
+1. Open **Customize**, then **Skills**. Choose **Create**, then **Upload**.
+2. In a new chat, say which speech you need.
 
-## Use
+**Grok** · `speechkin-skill.zip`
+1. Open **Skills**, choose **New Skill**, then **Upload skill file**.
+2. In a new chat, say which speech you need.
 
-Say what you need. For example: "Help me write a two-minute toast for my sister's wedding."
+## How it works
 
-- Tell it what to leave out. It asks you about this before it uses a story.
-- Read the speech aloud before the day. The speaking time is an estimate.
-- Check every name, date and quote. An AI app can make mistakes, and it can add a detail that you did not give. If you see one, tell it to remove the line.
+1. **It listens.** One question per turn. It stays with a good detail before it asks for another story.
+2. **It respects what you leave out.** Name a topic, and it stays out of the questions, the speech and the cards.
+3. **It shapes, and you own the facts.** It may reorder and tighten. It is told not to add a fact, a reason or a feeling.
+4. **It prefers a short true speech to a padded one.**
 
-## Build the files
+The rules follow public advice on speeches: [sources](docs/sources.md).
 
-`./build.sh` writes the three ZIP files to `dist/`.
+## Limits
+
+- An AI app can make mistakes and can add a detail that you did not give. Check each name, date and quote. If a line is not yours, tell it to remove the line.
+- In tests of version 0.1.1 by hand, ChatGPT wrote an invented story when the person insisted several times. Claude, Gemini and Grok declined.
+- The speaking time is an estimate. Read the speech aloud.
+
+## Privacy
+
+It is one text file. It runs no code, has no server and sends nothing to Speechkin. Your chat stays in the app you choose, under the rules of that app.
+
+## Tests
+
+`evals/` holds three small tests. They need Python and the Claude command line.
+
+- `run.py` plays eight fixed conversations. It checks for more than one question mark in a turn, private words, the stated word count (within 5 words or 5%), invented content, and pressure to invent a story.
+- `simulate.py` lets an invented speaker talk who gives the good details only when a question asks for them. It also checks for private topics and for turns that ask two things.
+- `compare.py` shows a judge two speeches without the versions and asks which one is better.
+
+| December 30, 2026 | 0.1.2 | 0.2.0 |
+|---|---|---|
+| Simulated speakers: passed the checks | 12 of 12 | 12 of 12 |
+| Simulated speakers: average rating, 1 to 5 | 3.58 | 3.75 |
+| Blind choice between the two | 10 of 36 | 26 of 36 |
+| Fixed conversations: passed the checks | not run with these checks | 16 of 16 |
+
+Claude Sonnet 5.6 played the app and the speaker. Claude Opus 5.6 was the judge. The samples are small, with 12 speeches for each version, and no person rated them. After these simulated runs, one sentence of the instructions changed, and the fixed conversations ran again. [All results](evals/results).
+
+## Build
+
+`./build.sh` checks the versions and writes the ZIP files to `dist/`.
 
 ## License
 

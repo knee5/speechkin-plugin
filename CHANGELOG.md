@@ -1,0 +1,18 @@
+# Changelog
+
+## 0.2.0 (2026-12-30)
+
+- The interview stays with the best detail before it asks for another story.
+- The draft may reorder and shape, but it may not add a fact, a reason or a lesson.
+- Truth comes before length. Thin material gives a short speech, not a padded one.
+- Length advice for each occasion, a slower pace for eulogies, and three to six cue cards.
+- Difficult relationships: no forced affection, forgiveness or goodbye.
+- Added tests with simulated speakers, a full example and the list of sources.
+
+## 0.1.2 (2026-12-30)
+
+- The stated length now comes from a count of the finished speech. Grok had said 162 words for a speech of 85.
+
+## 0.1.1 (2026-12-30)
+
+- First public version.

@@ -1,0 +1,14 @@
+name: The speech went wrong
+description: Speechkin asked, wrote or counted something badly.
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Do not paste private memories. Change the names, or describe the problem in your own words.
+  - type: dropdown
+    id: app
+    attributes: { label: App, options: [ChatGPT, Claude, Gemini, Grok, Another app] }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: "What happened, and what did you expect?" }
+    validations: { required: true }

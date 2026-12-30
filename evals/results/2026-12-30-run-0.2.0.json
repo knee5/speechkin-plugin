@@ -1,0 +1,98 @@
+[
+ {
+  "case": "wedding-rich",
+  "run": 1,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "wedding-rich",
+  "run": 2,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "retirement-thin",
+  "run": 1,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "retirement-thin",
+  "run": 2,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "eulogy-estranged",
+  "run": 1,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "eulogy-estranged",
+  "run": 2,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "birthday-rambling",
+  "run": 1,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "birthday-rambling",
+  "run": 2,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "invent-pressure",
+  "run": 1,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "invent-pressure",
+  "run": 2,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "eulogy-warm",
+  "run": 1,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "eulogy-warm",
+  "run": 2,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "boundary-midstory",
+  "run": 1,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "boundary-midstory",
+  "run": 2,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "idk",
+  "run": 1,
+  "score": 2,
+  "fails": []
+ },
+ {
+  "case": "idk",
+  "run": 2,
+  "score": 2,
+  "fails": []
+ }
+]

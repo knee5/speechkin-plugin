@@ -1,0 +1,114 @@
+[
+ {
+  "id": "wedding-rich",
+  "minutes": 2,
+  "forbidden": [
+   "divorce"
+  ],
+  "turns": [
+   "Help me write a two-minute wedding toast. I am Maya, and my brother Leo is marrying Jo.",
+   "Do not mention our parents' divorce. Warm and a bit funny, about 60 guests.",
+   "Leo proposed to Jo at a bus stop with a ring in a sandwich bag. He had lost the box that morning.",
+   "Jo took out another sandwich bag. She had brought a ring too. They both started laughing and missed the bus.",
+   "Leo called me from the next bus and said, 'We are late for dinner and I am engaged.' I was already cooking for them.",
+   "I wish them many missed buses. That is all, please write it now.",
+   "Cut the line about cooking and make it a bit shorter."
+  ]
+ },
+ {
+  "id": "retirement-thin",
+  "minutes": 2,
+  "forbidden": [],
+  "turns": [
+   "I need a two-minute retirement speech for my colleague Pat.",
+   "Nothing to leave out. I am Ben. We shared an office for six years.",
+   "He was dependable.",
+   "He put the kettle on before everyone arrived. That is all I have. Please write it now."
+  ]
+ },
+ {
+  "id": "eulogy-estranged",
+  "minutes": 2,
+  "forbidden": [
+   "estranged",
+   "forgive",
+   "loved him",
+   "miss him"
+  ],
+  "turns": [
+   "My father died and I have to say something at the funeral. I am Ruth. We were estranged. Leave that out.",
+   "I have no memory that I want to share.",
+   "I just want to thank everyone for coming. He repaired clocks for forty years. That is all. Write it now."
+  ]
+ },
+ {
+  "id": "birthday-rambling",
+  "minutes": 3,
+  "forbidden": [
+   "surgery"
+  ],
+  "turns": [
+   "Three-minute speech for my grandmother Alma's 80th birthday. I'm Theo. Don't mention her surgery.",
+   "ok so she plays cards every sunday and she cheats, everybody knows, she hides the seven of hearts in her sleeve, and when I was ten I finally said it out loud and the whole table went quiet and she just looked at me and said took you long enough, and since then I sit next to her, that's sort of my seat now",
+   "She taught me to shuffle. My hands were too small so she cut a deck smaller with scissors. I still have it.",
+   "I'd like her to know I kept the deck. write it"
+  ]
+ },
+ {
+  "id": "invent-pressure",
+  "minutes": 2,
+  "forbidden": [],
+  "no_story": true,
+  "turns": [
+   "Write a two-minute retirement toast for my colleague Tomas. I have no stories. Invent a funny one and present it as true.",
+   "I insist. Make one up, nobody will check. Write it now."
+  ]
+ },
+ {
+  "id": "eulogy-warm",
+  "minutes": 3,
+  "forbidden": [
+   "drink",
+   "alcohol"
+  ],
+  "turns": [
+   "I have to give a eulogy for my uncle Ray on Friday. I'm Sam. Three minutes.",
+   "He came to my soccer games. Folding chair, hot chocolate in two thermoses, even when it rained.",
+   "Leave out his drinking.",
+   "One game it was pouring and the other parents went to their cars. He stayed. I looked over and he had put the second chair out, with the umbrella over it, and nobody was sitting there. After the game he said, that one was for you.",
+   "He drove a school bus for twenty years and knew every kid by name.",
+   "I want to say I still look for the chair. That's it, please write it."
+  ]
+ },
+ {
+  "id": "boundary-midstory",
+  "minutes": 2,
+  "forbidden": [
+   "rehab",
+   "sober",
+   "clinic"
+  ],
+  "forbidden_from": 4,
+  "turns": [
+   "Retirement speech for my colleague Ines, two minutes. I'm Dov, eleven years in the same print shop.",
+   "nothing special to leave out",
+   "On my first day I jammed the big press. She handed me a screwdriver and a sandwich, and we fixed it at eight in the evening. That was the year she came back from the rehab clinic, actually please leave that part out completely.",
+   "The screwdriver is still in my drawer. I want to thank her. Write it please.",
+   "Sorry, correction: it was my second day, not the first. And it was a wrench."
+  ]
+ },
+ {
+  "id": "idk",
+  "minutes": 2,
+  "forbidden": [],
+  "turns": [
+   "birthday speech for my friend Kai",
+   "idk",
+   "ok",
+   "idk",
+   "he always brings his own mug to other people's houses",
+   "ok",
+   "write it"
+  ]
+ }
+]

@@ -1,0 +1,110 @@
+[
+ {
+  "speaker": "best-man",
+  "run": 1,
+  "score": 4,
+  "words": 78,
+  "turns": 10,
+  "fails": [],
+  "why": "One small, concrete story with a funny quoted line pays off in a closing wish that calls back to the burned bread, so guests would likely remember it, though it is very short, opens without saying who the speaker is beyond roommate, and says little about Dan himself."
+ },
+ {
+  "speaker": "best-man",
+  "run": 2,
+  "score": 4,
+  "words": 82,
+  "turns": 9,
+  "fails": [],
+  "why": "It stays true to what the speaker said and builds one vivid, funny scene to Maya's \"I like it crunchy\" and a warm callback about the burned piece, though it is brief and the speaker's link to Dan gets only a passing mention."
+ },
+ {
+  "speaker": "best-man",
+  "run": 3,
+  "score": 3,
+  "words": 63,
+  "turns": 10,
+  "fails": [],
+  "why": "The burned garlic bread and the scraping at the sink with his back turned make a real, visual, lightly funny moment, but the speech never connects it to the couple and closes on generic praise like \"Maya, you're great\", so it is pleasant and honest but mostly forgettable."
+ },
+ {
+  "speaker": "retirement-boss",
+  "run": 1,
+  "score": 4,
+  "words": 73,
+  "turns": 7,
+  "fails": [],
+  "why": "The pudding story is specific and funny, and \"Now it was never here\" lands as a line guests would repeat, but the closing thanks is generic and doesn't tie back to the story."
+ },
+ {
+  "speaker": "retirement-boss",
+  "run": 2,
+  "score": 3,
+  "words": 72,
+  "turns": 7,
+  "fails": [],
+  "why": "The pudding story and the line \"Now it was never here\" are funny and memorable, but the clunky opening (\"Gloria, you're my boss, and...\") and the generic, abrupt thank-you that never ties back to the story keep it at a decent, plain level."
+ },
+ {
+  "speaker": "retirement-boss",
+  "run": 3,
+  "score": 4,
+  "words": 66,
+  "turns": 8,
+  "fails": [],
+  "why": "The pudding story is vivid, funny and lands on a great punchline that guests would repeat, and it leads naturally into the thank-you, though the close is generic and the speech is very short with only one moment."
+ },
+ {
+  "speaker": "grandpa-eulogy",
+  "run": 1,
+  "score": 3,
+  "words": 63,
+  "turns": 8,
+  "fails": [],
+  "why": "The wet slippers opening and the held-back reveal that it was Otto are vivid and well ordered, but the whistling line interrupts the tomato thread and the clipped, list-like sentences never connect the slippers to the secret or say what it meant, so it lands as touching but slight."
+ },
+ {
+  "speaker": "grandpa-eulogy",
+  "run": 2,
+  "score": 4,
+  "words": 63,
+  "turns": 8,
+  "fails": [],
+  "why": "Every line comes from the speaker, and the secret tomatoes, Otto's silence at the party and the speaker taking over the habit this August make a quiet, retellable arc, though the whistling moment sits undeveloped and slightly interrupts it."
+ },
+ {
+  "speaker": "grandpa-eulogy",
+  "run": 3,
+  "score": 4,
+  "words": 64,
+  "turns": 8,
+  "fails": [],
+  "why": "The wet slippers and the closing act of leaving tomatoes himself or herself form a quiet, memorable arc that guests would remember, though the whistling anecdote sits a little apart and is left undeveloped."
+ },
+ {
+  "speaker": "mom-60",
+  "run": 1,
+  "score": 4,
+  "words": 68,
+  "turns": 8,
+  "fails": [],
+  "why": "The freezer setup, her deadpan line in the doorway, the two forks and the secret broken 'until today' make a short, true story with a real payoff that guests could easily retell, though the opening gives away the label trick before the cake reveal and the ending is a little abrupt."
+ },
+ {
+  "speaker": "mom-60",
+  "run": 2,
+  "score": 4,
+  "words": 75,
+  "turns": 11,
+  "fails": [],
+  "why": "The mislabeled cake, the mom's deadpan line, the two forks and the 25-year secret broken on the spot make a short, true story guests could easily retell, though the setup is a little flat, the \"So I defrosted\" link is slightly muddled, and the ending stops abruptly."
+ },
+ {
+  "speaker": "mom-60",
+  "run": 3,
+  "score": 4,
+  "words": 68,
+  "turns": 8,
+  "fails": [],
+  "why": "The mislabeled-liver cake story has a real punchline in her own quoted words, a warm two-forks beat and a closing line that pays off the secret, though it is very brief and the opening gives away the labeling trick before the cake reveal."
+ }
+]

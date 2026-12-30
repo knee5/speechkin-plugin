@@ -1,0 +1,49 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "speechkin",
+  "version": "0.2.0",
+  "author": {
+    "name": "Speechkin"
+  },
+  "description": "Turn your memories into a speech in your own words, with an estimated speaking time and cue cards.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Speechkin",
+        "shortDescription": "Your memories, your speech",
+        "longDescription": "Speechkin helps you write a wedding toast, a eulogy, a retirement speech or a birthday speech. It asks one question at a time about your real memories and keeps the topics you mark as off-limits out of the speech. Then it writes a draft with a word count, an estimated speaking time and cue cards. You can cut, shorten or change it in the same chat. It has no account and no server of its own. AI can make mistakes or add a detail, so check the facts, names and quotes before you speak.",
+        "developerName": "Speechkin",
+        "category": "Productivity",
+        "capabilities": [
+          "Interview the speaker",
+          "Write a timed speech",
+          "Make cue cards"
+        ],
+        "websiteURL": "https://speechkin.com",
+        "supportURL": "https://github.com/knee5/speechkin-plugin/issues",
+        "privacyPolicyURL": "https://speechkin.com/privacy",
+        "termsOfServiceURL": "https://speechkin.com/terms",
+        "defaultPrompt": [
+          "Help me write a two-minute wedding toast.",
+          "I need a eulogy for my grandmother.",
+          "Write a retirement speech for a colleague with me."
+        ],
+        "brandColor": "#181B25",
+        "brandColorDark": "#F6F5F1",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  },
+  "homepage": "https://speechkin.com",
+  "repository": "https://github.com/knee5/speechkin-plugin",
+  "license": "MIT",
+  "keywords": [
+    "speech",
+    "toast",
+    "eulogy",
+    "wedding",
+    "retirement",
+    "birthday"
+  ]
+}
