@@ -1,0 +1,27 @@
+const skill = JSON.parse(document.getElementById("skill").textContent);
+const status = document.getElementById("copy-status");
+const fallback = document.getElementById("copy-fallback");
+
+document.getElementById("copy").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(skill);
+    status.textContent = "Copied. Paste it into a new chat, and it asks its first question.";
+  } catch {
+    fallback.value = skill;
+    fallback.hidden = false;
+    fallback.focus();
+    fallback.select();
+    status.textContent = "Copy the selected text, then paste it into a new chat.";
+  }
+});
+
+async function showSavedLink() {
+  try {
+    // Loaded apart from the copy button, so an old browser can still copy.
+    const { readSavedWriting } = await import("./saved-writing.js");
+    const { state } = await readSavedWriting({ getItem: key => window.localStorage.getItem(key) });
+    document.getElementById("saved-link").classList.toggle("show", state !== "none");
+  } catch { /* No link when the browser blocks storage. */ }
+}
+showSavedLink();
+window.addEventListener("storage", showSavedLink);

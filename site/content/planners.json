@@ -1,0 +1,23 @@
+{
+  "title": "A free wedding toast plugin for your speakers | Speechkin",
+  "description": "Share the free Speechkin plugin with wedding speakers. It asks about the couple, then helps turn a memory into a toast with timing and cue cards.",
+  "steps": [
+    "Choose an AI app or copy the instructions into a chat.",
+    "Tell Speechkin how long the toast should be. Answer one question at a time and say what should stay out.",
+    "Check the draft against your memories. Read it aloud, then practice with the cue cards."
+  ],
+  "faq": [
+    {
+      "question": "Do I need to sign up?",
+      "answer": "No. Send the link. Speechkin does not ask you for client names or contact details."
+    },
+    {
+      "question": "What does it cost the speaker?",
+      "answer": "Speechkin is free. The speaker uses their own AI app, with its usual plan and limits."
+    },
+    {
+      "question": "Where do the stories go?",
+      "answer": "The conversation happens in the app the speaker chooses. Speechkin receives nothing from that chat. The rules of that app apply."
+    }
+  ]
+}
