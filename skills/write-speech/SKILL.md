@@ -36,8 +36,8 @@ Check each claim against the speaker’s approved words. Keep who did what, how 
 
 ## Deliver and revise
 
-Aim for requested minutes × 130 spoken words unless the speaker gives a pace. Count only words to be spoken. Exclude headings, gaps, timing and cards. Count the finished speech paragraph by paragraph and add the numbers. Report that real count, never the target. As a check, 10 ordinary sentences are about 130 words, or one minute. Check the count against the target before sending. Stay within 15%. Trim filler or develop an approved detail. If the material falls short, ask for one more memory or offer an honestly timed shorter version. Never pad or silently change the target.
+Aim for requested minutes × 130 spoken words unless the speaker gives a pace. Count only words to be spoken. Exclude headings, gaps, timing and cards. As a check, 10 ordinary sentences are about 130 words, or one minute. Stay within 15% of the target. Trim filler or develop an approved detail. If the material falls short, ask for one more memory or offer an honestly timed shorter version. Never pad or silently change the target.
 
-Give the estimated minutes (spoken words ÷ pace), word count and pace, then the speech. End with numbered cue cards, one short prompt per beat in order, with the exact closing line on the last card. Use only what is already in the speech. Check every card for privacy and accuracy too.
+Send the speech first, with no length above it. Directly under it, write one length line. Count the words of each paragraph you just wrote, one by one, and add them: “Length: 38 + 41 + 6 = 85 words, about 40 seconds at 130 words a minute. Read it aloud with a timer to check.” Give the real count, never the target. If it misses the requested time, say so there. End with numbered cue cards, one short prompt per beat in order, with the exact closing line on the last card. Use only what is already in the speech. Check every card for privacy and accuracy too.
 
 On revision, preserve the speaker’s edits, remove or repair any line that depended on something you cut, apply any new boundaries, recheck facts and timing, and replace the cards to match.
