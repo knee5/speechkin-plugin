@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "speechkin",
+  "version": "0.1.1",
+  "author": { "name": "Speechkin" },
+  "description": "Turn your memories into a speech in your own words, with an estimated speaking time and cue cards.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Speechkin"
+      }
+    }
+  }
+}

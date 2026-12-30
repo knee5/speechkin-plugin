@@ -1,0 +1,12 @@
+{
+  "name": "speechkin",
+  "description": "Speechkin: help with a personal speech, from your own memories.",
+  "owner": { "name": "Speechkin" },
+  "plugins": [
+    {
+      "name": "speechkin",
+      "source": "./",
+      "description": "Turn your memories into a speech in your own words, with an estimated speaking time and cue cards."
+    }
+  ]
+}
