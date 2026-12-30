@@ -1,7 +1,7 @@
 {
   "name": "speechkin",
   "displayName": "Speechkin",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Turn your memories into a speech in your own words, with an estimated speaking time and cue cards.",
   "author": { "name": "Speechkin", "url": "https://speechkin.com" },
   "homepage": "https://speechkin.com",

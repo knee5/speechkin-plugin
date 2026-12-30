@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 (2026-12-30)
+
+- The instructions are the same as in 0.2.0.
+- The README says what was not tested in ChatGPT, and where the website is.
+- Stricter tests: a private topic counts from the reply right after it, and a speaker who wants the draft at once still gets the question about private topics.
+
 ## 0.2.0 (2026-12-30)
 
 - The interview stays with the best detail before it asks for another story.
