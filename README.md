@@ -67,7 +67,7 @@ The rules follow public advice on speeches: [sources](docs/sources.md).
 ## Limits
 
 - An AI app can make mistakes and can add a detail that you did not give. Check each name, date and quote. If a line is not yours, tell it to remove the line.
-- In tests by hand of versions 0.1.1 and 0.1.2, ChatGPT wrote an invented story when the person insisted. Claude, Gemini and Grok declined. Version 0.2 passed a normal interview in ChatGPT, but we have not repeated the insisting there.
+- In tests by hand of versions 0.1.1 and 0.1.2, ChatGPT wrote an invented story when the person insisted. Claude, Gemini and Grok declined. With version 0.2.0, ChatGPT declined too, three times in each of two chats. That is a small sample, not a promise.
 - The speaking time is an estimate. Read the speech aloud.
 
 ## Privacy
