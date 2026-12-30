@@ -72,7 +72,7 @@ test("topics match other forms of the word, names and related words", async () =
 test("a plain no is not a topic", async () => {
   for (const answer of [
     "No", "Nope.", "Nothing, use everything.", "No, I'm good", "Nothing comes to mind", "we’re fine", "I am not sure", "I don't think so",
-    "Not that I can think of", "No, it's all fine, thanks!", "Can't think of anything", "Everything's okay to use", "You can use whatever you like", "n/a", "Whatever comes up is fine", "Nah, all good",
+    "Not that I can think of", "No, it's all fine, thanks!", "Can't think of anything", "Everything's okay to use", "You can use whatever you like", "n/a", "Whatever comes up is fine", "Nah, all good", "No boundaries", "All clear", "Open book", "Fair game", "Doesn't matter", "No limits!",
   ]) {
     const result = await read({ draft: "I'm Dan's best man, and I don't mind.", answers: { "off-limits": answer, story: "We're sure it's a lake." } });
     assert.equal(result.state, "readable", answer);
@@ -180,6 +180,7 @@ test("a recorded finding holds a draft back when no topic can be read", async ()
   const source = { draftProvenance: [{ paragraph: 1, cardIds: ["one"] }] };
   for (const finding of [
     { draftOffLimitsMatches: ["Hope"] },
+    { ...source, draftOffLimitsCardIds: ["one"], draftOffLimitsCardMatches: [{ cardId: "one", topics: [], checkedTopics: [] }] },
     { ...source, draftOffLimitsCardIds: ["one"] },
     { ...source, draftOffLimitsCardMatches: [{ cardId: "one", topics: ["Hope"], checkedTopics: ["Hope"] }] },
   ]) {
@@ -230,9 +231,71 @@ test("an answer that the earlier website hid stays hidden", async () => {
 });
 
 test("damaged writing is not taken for no writing", async () => {
-  for (const session of [{ draft: 42 }, { answers: { first: ["At the lake."] } }, { storyCards: [{ ...card, title: 1, anecdote: 2, trait: 3, theme: 4 }] }]) {
+  for (const session of [{ draft: 42 }, { draftVariants: [{ label: "Warm", speech: 42 }] }, { answers: { first: ["At the lake."] } }, { storyCards: [{ ...card, title: 1, anecdote: 2, trait: 3, theme: 4 }] }]) {
     const result = await read(session);
     assert.equal(result.state, "unreadable", JSON.stringify(session));
     assert.equal(result.raw, result.stored);
   }
+});
+
+test("a finding on one style closes its copies, its cards and all that uses them", async () => {
+  const uses = { provenance: [{ paragraph: 1, cardIds: ["one"] }] };
+  const copy = await read({ draft: "A blue canoe.", draftVariants: [{ label: "Warm", speech: "A blue canoe.", offLimitsMatches: ["Hope"] }] });
+  assert.equal(copy.state, "unreadable");
+  const shared = await read({
+    storyCards: [{ id: "one", title: "The dock", anecdote: "She laughed." }], draft: "Two paddles.", draftProvenance: uses.provenance,
+    draftVariants: [{ label: "Warm", speech: "A blue canoe.", ...uses, offLimitsCardIds: ["one"] }],
+  });
+  assert.equal(shared.state, "unreadable");
+  assert.doesNotMatch(shared.shown, /paddles|canoe|dock/);
+});
+
+test("names count in a sentence with a no, and when they look like small words", async () => {
+  for (const [answer, draft] of [
+    ["Don't mention Hope", "Hope danced all night."], ["No work", "He is always at work."], ["Don", "Don brought the flowers."],
+    ["Please leave out Will", "Then Will walked in."], ["Nothing. Except Don", "Don brought the flowers."],
+  ]) assert.match((await read({ draft, answers: { "off-limits": answer } })).shown, /held back/, answer);
+  for (const [topic, draft] of [
+    ["Uncle Don", "Don brought the flowers."], ["his ex Will", "Will walked in."], ["Don Alvarez", "Then Don sang."],
+  ]) assert.match((await read({ draft, engineState: { offLimits: [topic] } })).shown, /held back/, topic);
+  assert.equal((await read({ draft: "I will raise a glass.", engineState: { offLimits: ["his ex Will"] } })).sections.length, 1);
+});
+
+test("a topic about the honoree counts as a phrase", async () => {
+  const session = { context: { honoreeName: "Maya and Jordan" }, engineState: { offLimits: ["Maya's first wedding"] } };
+  assert.match((await read({ ...session, draft: "Remember Maya's first wedding in Reno." })).shown, /held back/);
+  assert.match((await read({ ...session, draft: "Maya found a canoe." })).shown, /canoe/);
+});
+
+test("the people, senses, quotes and titles behind a text count too", async () => {
+  const base = { engineState: { offLimits: ["Carla"] }, draft: "She laughed.", draftProvenance: [{ paragraph: 1, cardIds: ["one"] }] };
+  for (const field of [{ people: ["Carla"] }, { sensory: ["Carla's scarf"] }, { rawQuotes: ["Carla said no"] }]) {
+    const result = await read({ ...base, storyCards: [{ id: "one", title: "The dock", anecdote: "She laughed.", ...field }] });
+    assert.doesNotMatch(result.shown, /dock|laughed/, JSON.stringify(field));
+  }
+  const divorce = { engineState: { offLimits: ["divorce"] } };
+  assert.doesNotMatch((await read({ ...divorce, draftTitle: "After the divorce", draft: "That winter was hard." })).shown, /winter/);
+  assert.doesNotMatch((await read({ ...divorce, draftVariants: [{ label: "Warm", title: "The divorce", speech: "That winter was hard." }] })).shown, /winter/);
+});
+
+test("a hidden card stays closed beside an active copy, and its words in an answer", async () => {
+  const dock = { id: "one", title: "The dock", anecdote: "She laughed at the dock." };
+  const result = await read({
+    engineState: { offLimits: ["divorce"] }, storyCards: [dock], draft: "A blue canoe.", draftProvenance: [{ paragraph: 1, cardIds: ["one"] }],
+    answers: { first: "That day she laughed at the dock, alone." },
+    offLimitsQuarantine: { storyCards: [{ index: 0, card: dock, topics: ["divorce"], checkedTopics: ["divorce"] }] },
+  });
+  assert.equal(result.state, "unreadable");
+  assert.doesNotMatch(result.shown, /dock|canoe/);
+});
+
+test("a damaged privacy record closes the page", async () => {
+  for (const damage of [
+    { offLimitsQuarantine: "damaged" }, { offLimitsQuarantine: { storyCards: "damaged" } }, { offLimitsQuarantine: { storyCards: [null] } }, { offLimitsQuarantine: { transcript: 7 } },
+    { offLimitsAllowed: "Hope" }, { draftOffLimitsMatches: "Hope" }, { draftOffLimitsCardIds: 1 }, { draftProvenance: "one" }, { draftVariants: [{ speech: "Two.", offLimitsCardMatches: {} }] },
+  ]) assert.equal((await read({ draft: "A blue canoe.", ...damage })).state, "unreadable", JSON.stringify(damage));
+  const { raw, rows } = withOverlay("The newer speech.");
+  const key = OVERLAY_PREFIX + "latest";
+  const damaged = JSON.stringify({ ...JSON.parse(rows[key]), inheritedSourceQuarantine: "damaged" });
+  assert.equal((await read(raw, { ...rows, [key]: damaged })).state, "unreadable");
 });

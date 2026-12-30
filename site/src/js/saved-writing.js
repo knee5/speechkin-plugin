@@ -24,10 +24,16 @@ const DRAFT_FIELDS = [
 const isRecord = value => Boolean(value) && typeof value === "object" && !Array.isArray(value);
 const hasText = value => typeof value === "string" && value.trim() !== "";
 
-// Damage in the topics must stop the page, because it could show a private one.
+// Damage in a privacy record must stop the page, because it could show a private one.
 function strictList(value) {
   if (value == null) return [];
   if (!Array.isArray(value)) throw new Error("Invalid list");
+  return value;
+}
+
+function strictRecord(value) {
+  if (value == null) return {};
+  if (!isRecord(value)) throw new Error("Invalid record");
   return value;
 }
 
@@ -54,7 +60,12 @@ const AMBIGUOUS_WORDS = new Set((
   "though through totally true try under until upon useful using wants way well while whom whose wo wonderful whatever whenever wherever whoever anybody anyone anywhere nobody nowhere somewhere words work works worry write wrong yeah yet yourself"
 ).split(" "));
 
+// These can name a topic also in an answer that says "no": "No work", "Don't mention Hope".
+const TOPIC_WORDS = new Set(["hope", "work", "people", "person"]);
+const NAMES_LIKE_FILLERS = new Set(["don", "will"]);
+
 // An answer with one of these is a "no", unless another word names a topic.
+const PLAIN_NO = /\b(?:no (?:boundaries|limits)|all clear|open book|fair game|does not matter|n\/a)\b/g;
 const NO_TOPIC = /\b(?:no|nope|nah|none|not|nothing|nobody|never|na|fine|good|ok|okay|all|any|anything|everything|whatever|sure|thanks?|yes|yeah)\b/;
 
 // The most common private topics, in the other words people use for them.
@@ -83,6 +94,16 @@ const isFiller = word => FILLER_WORDS.has(word) || /^[a-z]$/.test(word);
 const isDistinctive = word => !isFiller(word) && !AMBIGUOUS_WORDS.has(word);
 const topicKey = topic => words(topic).join(" ");
 
+// Capitals inside a topic are names. The first word is one only when it is not a plain sentence start.
+function namesIn(topic) {
+  const all = topic.match(/[\p{L}\p{M}\p{N}]+(?:[’'][\p{L}]+)?/gu) ?? [];
+  return new Set(all.filter((word, i) => /^\p{Lu}/u.test(word)).flatMap((word, i) => {
+    const [name, ...rest] = words(word);
+    if (!name || rest.length) return []; // "Don't" is two words here.
+    return isFiller(name) && !NAMES_LIKE_FILLERS.has(name) && word === all[0] || name === "i" ? [] : [name];
+  }));
+}
+
 /** The topics as saved, without the ones the speaker allowed again. */
 function topicsOf(session) {
   const allowed = new Set(strictList(session.offLimitsAllowed).map(topicKey));
@@ -92,10 +113,13 @@ function topicsOf(session) {
   const resolution = session.offLimitsResolution;
   const resolved = resolution && answer !== undefined && resolution.answer === answer;
   // A free answer can be a plain "no". A topic that the earlier website recorded never is.
-  const saidNo = NO_TOPIC.test(plain(answer ?? ""));
-  const free = resolved ? [] : (answer ?? "").split(/[,;\n]|\band\b|\bor\b/i)
-    .filter(topic => words(topic).some(word => isDistinctive(word) || (!saidNo && !isFiller(word))));
-  return { topics: [...(resolved ? active(resolution.topics) : []), ...active(free), ...active(session.engineState?.offLimits)], active };
+  const free = resolved ? "" : answer ?? "";
+  const saidNo = NO_TOPIC.test(plain(free));
+  const named = plain(free).replace(PLAIN_NO, "").trim() ? free.split(/[.!?,;\n]|\band\b|\bor\b/i) : [];
+  const names = new Set(named.flatMap(part => [...namesIn(part)].filter(name => !words(part)[0].startsWith(name) || words(part).length === 1)));
+  const fromAnswer = named.filter(part => words(part).length && (!saidNo
+    || words(part).some(word => isDistinctive(word) || TOPIC_WORDS.has(word) || (names.has(word) && !NO_TOPIC.test(word)))));
+  return { topics: [...(resolved ? active(resolution.topics) : []), ...active(fromAnswer), ...active(session.engineState?.offLimits)], active, allowed };
 }
 
 // One word of a topic is enough to hide a text. That can hide too much, and
@@ -103,17 +127,19 @@ function topicsOf(session) {
 function makeMatcher(topics, honoreeName) {
   const known = new Set(words(typeof honoreeName === "string" ? honoreeName : ""));
   const stems = new Set();
+  const exact = new Set(); // "Will" as a name, and not each "will".
   const uncased = [];
   const phrases = [];
   for (const topic of topics) {
     const all = words(topic);
-    // "Hope Alvarez" counts for both names, "how he always drinks" only for the drinks.
-    const names = new Set((topic.match(/\p{Lu}[\p{L}\p{M}]*/gu) ?? []).flatMap(words));
+    const names = namesIn(topic);
     const distinctive = all.filter(isDistinctive);
-    const telling = all.filter(word => isDistinctive(word) || (!isFiller(word) && (!distinctive.length || names.has(word))));
-    if (!telling.length) phrases.push(` ${all.join(" ")} `);
+    // "Hope Alvarez" counts for both names, "how he always drinks" only for the drinks.
+    const telling = all.filter(word => !known.has(word)
+      && (isDistinctive(word) || names.has(word) || TOPIC_WORDS.has(word) || (!isFiller(word) && !distinctive.length)));
+    if (!telling.length || all.length === 1) phrases.push(` ${all.join(" ")} `);
     for (const word of telling) {
-      if (known.has(word)) continue;
+      if (isFiller(word)) { exact.add(word); continue; }
       stems.add(stem(word));
       if (/[^\p{Script=Latin}\p{N}]/u.test(word)) uncased.push(word);
     }
@@ -123,7 +149,8 @@ function makeMatcher(topics, honoreeName) {
     const all = words(text);
     return all.some(word => stems.has(stem(word)))
       || uncased.some(word => plain(text).includes(word))
-      || phrases.some(phrase => ` ${all.join(" ")} `.includes(phrase));
+      || phrases.some(phrase => ` ${all.join(" ")} `.includes(phrase))
+      || (exact.size > 0 && (text.match(/\p{Lu}[\p{L}\p{M}]*/gu) ?? []).some(word => exact.has(plain(word))));
   };
 }
 
@@ -154,7 +181,7 @@ function readRows(storage) {
 
 async function currentOverlay(session, { raw, pointer, overlayRaw }) {
   const overlay = parseRecord(overlayRaw);
-  if (!pointer || !overlay || !hasText(session.sessionRevision) || !Number.isFinite(session.createdAt)) return null;
+  if (!pointer || !overlay || !hasText(pointer.overlayRevision) || !hasText(session.sessionRevision) || !Number.isFinite(session.createdAt)) return null;
   const identity = `v1:${session.sessionRevision}:${session.createdAt}:${await sha256(raw)}`;
   const matches = pointer.baseIdentity === identity && overlay.baseIdentity === identity
     && overlay.operationId === pointer.operationId && overlay.overlayRevision === pointer.overlayRevision
@@ -185,13 +212,13 @@ export async function readSavedWriting(storage, now = Date.now()) {
       };
     }
     const overlay = await currentOverlay(base, rows);
-    if (!overlay) return describe(base, [], raw);
+    if (!overlay) return describe(base, {}, raw);
     const session = { ...base };
     for (const name of DRAFT_FIELDS) {
       delete session[name];
       if (overlay.fields[name] !== undefined) session[name] = overlay.fields[name];
     }
-    const inherited = strictList(overlay.inheritedSourceQuarantine?.cardIds);
+    const inherited = strictRecord(overlay.inheritedSourceQuarantine);
     return describe(session, inherited, `${raw}\n\n--- Saved draft overlay ---\n${rows.overlayRaw}`);
   } catch {
     return {
@@ -201,7 +228,7 @@ export async function readSavedWriting(storage, now = Date.now()) {
   }
 }
 
-function describe(session, inheritedCardIds, raw) {
+function describe(session, inheritedSources, raw) {
   const sections = [];
   const notices = [];
   let damaged = false;
@@ -215,64 +242,81 @@ function describe(session, inheritedCardIds, raw) {
 
   const answersById = session.answers ?? {};
   if (!isRecord(answersById)) throw new Error("Invalid answers");
-  const { topics, active } = topicsOf(session);
-  const isPrivate = makeMatcher(topics, session.context?.honoreeName);
+  const { topics, active, allowed } = topicsOf(session);
+  const matchesTopic = makeMatcher(topics, session.context?.honoreeName);
 
-  // Never show the hidden originals. Only count them.
-  const hidden = session.offLimitsQuarantine ?? {};
-  const cards = list(session.storyCards);
-  const activeIds = new Set(cards.map(card => card.id));
-  const hiddenCards = new Set(list(hidden.storyCards).map(entry => entry.card?.id).filter(id => !activeIds.has(id)));
-  const hiddenAnswers = new Set(list(hidden.transcript).map(entry => entry.turn?.utterance).filter(hasText));
-
-  // A recorded finding counts until the speaker allows each of its topics again.
-  const foundCards = (ids, matches) => {
-    const findings = strictList(matches);
-    const allowed = id => findings.some(match => match.cardId === id)
-      && !findings.some(match => match.cardId === id && active(match.topics).length);
-    return [...strictList(ids).filter(id => !allowed(id)), ...findings.filter(match => active(match.topics).length).map(match => match.cardId)];
-  };
-  for (const id of [...inheritedCardIds, ...foundCards(session.draftOffLimitsCardIds, session.draftOffLimitsCardMatches)]) hiddenCards.add(id);
-
-  // The cards come first, because a draft from a hidden card is private too.
   const text = value => {
     if (value != null && typeof value !== "string") damaged = true;
     return hasText(value) ? value : "";
   };
+  const cards = list(session.storyCards);
+  const variants = list(session.draftVariants);
+  const sourceOf = card => [card.title, card.anecdote, card.trait, card.theme, ...Object.values(strictRecord(card.speakerEdits)),
+    ...strictList(card.rawQuotes), ...strictList(card.people), ...strictList(card.sensory)].filter(hasText).join("\n");
+
+  // Collect every recorded finding first: one of them closes a card for all the
+  // texts that use it, and a speech for all its copies.
+  const hidden = strictRecord(session.offLimitsQuarantine);
+  const quarantined = strictList(hidden.storyCards).map(entry => entry.card);
+  const hiddenCards = new Set(quarantined.map(card => card.id));
+  const findings = [
+    [inheritedSources.cardIds, inheritedSources.cardMatches],
+    [session.draftOffLimitsCardIds, session.draftOffLimitsCardMatches],
+    ...variants.map(variant => [variant.offLimitsCardIds, variant.offLimitsCardMatches]),
+  ];
+  for (const [ids, matches] of findings) {
+    const topicsById = new Map();
+    for (const match of strictList(matches)) topicsById.set(match.cardId, [...topicsById.get(match.cardId) ?? [], ...strictList(match.topics)]);
+    // A finding counts until the speaker allows each of its topics again.
+    for (const [id, found] of topicsById) if (active(found).length) hiddenCards.add(id);
+    for (const id of strictList(ids)) {
+      const found = topicsById.get(id) ?? [];
+      if (!found.length || !found.every(topic => allowed.has(topicKey(topic)))) hiddenCards.add(id);
+    }
+  }
+  for (const card of cards) if (matchesTopic(sourceOf(card))) hiddenCards.add(card.id);
+
+  // The words of a hidden card or answer stay closed wherever they come back.
+  const hiddenTexts = [
+    ...strictList(hidden.transcript).filter(entry => entry.turn.role === "speaker").map(entry => entry.turn.utterance),
+    ...[...quarantined, ...cards.filter(card => hiddenCards.has(card.id))].flatMap(card => [card.anecdote, ...strictList(card.rawQuotes)]),
+  ].filter(hasText).map(topicKey).filter(key => key.length >= 8);
+  const isPrivate = value => matchesTopic(value) || hiddenTexts.some(key => ` ${topicKey(value)} `.includes(` ${key} `));
+
+  const isHeld = (speech, title, matches, provenance, quotes) => isPrivate([title, speech].filter(hasText).join("\n"))
+    || active(matches).length > 0
+    || strictList(provenance).some(entry => strictList(entry.cardIds).some(id => hiddenCards.has(id)))
+    || strictList(quotes).some(quote => hiddenCards.has(quote.cardId));
+  const heldSpeeches = new Set();
+  const speechKey = speech => topicKey(speech);
+  if (text(session.draft) && isHeld(session.draft, session.draftTitle, session.draftOffLimitsMatches, session.draftProvenance, session.draftQuotesUsed)) {
+    heldSpeeches.add(speechKey(session.draft));
+  }
+  for (const variant of variants) {
+    if (text(variant.speech) && isHeld(variant.speech, variant.title, variant.offLimitsMatches, variant.provenance, variant.quotesUsed)) {
+      heldSpeeches.add(speechKey(variant.speech));
+    }
+  }
+
   const cardTexts = [];
   for (const card of cards) {
-    const edits = card.speakerEdits;
-    const cardText = [card.title, edits?.anecdote ?? card.anecdote, edits?.trait ?? card.trait, edits?.theme ?? card.theme]
+    const edits = strictRecord(card.speakerEdits);
+    const cardText = [card.title, edits.anecdote ?? card.anecdote, edits.trait ?? card.trait, edits.theme ?? card.theme]
       .map(text).filter(Boolean).join("\n");
-    // The words before an edit can be the source of a draft.
-    if (isPrivate([cardText, card.anecdote, card.trait, card.theme, ...strictList(card.rawQuotes)].filter(hasText).join("\n"))) hiddenCards.add(card.id);
+    if (cardText && isPrivate(cardText)) hiddenCards.add(card.id);
     if (cardText && card.status !== "discarded" && !hiddenCards.has(card.id)) cardTexts.push(cardText);
   }
 
-  const held = (speech, matches, provenance, quotes, ownCards = []) => {
-    const isHidden = id => hiddenCards.has(id) || ownCards.includes(id);
-    return isPrivate(speech) || active(matches).length > 0
-      || strictList(provenance).some(entry => strictList(entry.cardIds).some(isHidden))
-      || strictList(quotes).some(quote => isHidden(quote.cardId));
-  };
-
   const preview = session.draftAccess === "preview";
-  let heldBack = false;
-  let draft = "";
-  if (text(session.draft)) {
-    if (held(session.draft, session.draftOffLimitsMatches, session.draftProvenance, session.draftQuotesUsed)) heldBack = true;
-    else draft = session.draft;
-  }
+  const draft = hasText(session.draft) && !heldSpeeches.has(speechKey(session.draft)) ? session.draft : "";
   if (preview || (!session.draft && session.draftSealed)) notices.push("The full draft cannot be opened here.");
   if (draft) sections.push({ heading: preview ? "Draft opening" : "Your draft", text: draft });
-  for (const variant of list(session.draftVariants)) {
-    if (!hasText(variant.speech) || variant.speech === session.draft) continue;
-    if (held(variant.speech, variant.offLimitsMatches, variant.provenance, variant.quotesUsed,
-      foundCards(variant.offLimitsCardIds, variant.offLimitsCardMatches))) { heldBack = true; continue; }
+  for (const variant of variants) {
+    if (!hasText(variant.speech) || variant.speech === session.draft || heldSpeeches.has(speechKey(variant.speech))) continue;
     const label = hasText(variant.label) && !isPrivate(variant.label) ? variant.label : "Another draft";
     sections.push({ heading: label, text: variant.speech });
   }
-  if (heldBack) notices.push("A draft was held back because it may name a topic you marked as off-limits.");
+  if (heldSpeeches.size) notices.push("A draft was held back because it may name a topic you marked as off-limits.");
 
   // Below a full speech, the notes are shown but stay out of its text download.
   const notesOnly = !preview && Boolean(draft);
@@ -281,7 +325,7 @@ function describe(session, inheritedCardIds, raw) {
     ...list(session.transcript).filter(turn => turn.role === "speaker" && turn.phase !== "SAFETY").map(turn => turn.utterance),
     ...list(session.addedStories).map(story => story.answer),
   ].map(text).filter(Boolean);
-  const visible = answers.filter(answer => answer !== REDACTED && !hiddenAnswers.has(answer) && !isPrivate(answer));
+  const visible = answers.filter(answer => answer !== REDACTED && !isPrivate(answer));
   if (visible.length !== answers.length) notices.push("Some answers are hidden to respect your off-limits topics.");
   if (visible.length) sections.push({ notesOnly, private: true, heading: "Your answers", text: [...new Set(visible)].join("\n\n") });
 

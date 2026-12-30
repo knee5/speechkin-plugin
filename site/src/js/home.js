@@ -23,5 +23,5 @@ async function showSavedLink() {
     document.getElementById("saved-link").classList.toggle("show", state !== "none" && state !== "expired");
   } catch { /* No link when the browser blocks storage. */ }
 }
-showSavedLink();
-window.addEventListener("storage", showSavedLink);
+let queue = showSavedLink();
+window.addEventListener("storage", () => { queue = queue.then(showSavedLink); });

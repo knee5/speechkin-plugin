@@ -3,7 +3,7 @@ import { readSavedWriting } from "./saved-writing.js";
 const $ = id => document.getElementById(id);
 const storage = { getItem: key => window.localStorage.getItem(key) };
 let shown;
-let reads = 0;
+let queue;
 
 function download(text, name) {
   const link = document.createElement("a");
@@ -42,11 +42,14 @@ function show(result) {
 }
 
 // Another tab, or the 30-day limit, can close writing that this page still shows.
-async function refresh() {
-  const read = ++reads;
-  const next = await readSavedWriting(storage);
-  // Keep the last copy on the page when another tab clears the row.
-  if (read === reads && next.state !== "none" && JSON.stringify(next) !== JSON.stringify(shown)) show(next);
+// One read at a time, so a click always exports what the last read allows.
+function refresh() {
+  queue = queue.then(async () => {
+    const next = await readSavedWriting(storage);
+    // Keep the last copy on the page when another tab clears the row.
+    if (next.state !== "none" && JSON.stringify(next) !== JSON.stringify(shown)) show(next);
+  });
+  return queue;
 }
 
 $("copy-text").addEventListener("click", async () => {
@@ -74,6 +77,7 @@ const first = await readSavedWriting(storage);
 if (first.state === "none") location.replace("/");
 else {
   show(first);
+  queue = Promise.resolve();
   window.addEventListener("storage", refresh);
   window.addEventListener("pageshow", refresh); // The back button can bring back an old page.
 }
