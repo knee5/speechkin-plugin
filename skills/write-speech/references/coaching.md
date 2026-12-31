@@ -85,4 +85,4 @@ Play a listener who doubts, one who did not understand, and one who wants a deta
 - "Learn it word for word." One lost line can stop you.
 
 ## A page to take to the front
-If the app can make a file and the speaker wants it, make one printable page: the cards in large type, one idea on each, numbered, with the first and the last line in full. A timer that counts up is a useful extra. If the app cannot, give the cards as text.
+If the app can make a file and the speaker wants it, make one printable page: the cards in large type, one idea on each, numbered, with the first and the last line in full. For an apology or bad news, print the full script instead. A timer that counts up is a useful extra. If the app cannot, give the cards, or the script, as text.

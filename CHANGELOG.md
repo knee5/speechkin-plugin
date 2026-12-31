@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 (2026-12-31)
+
+- The interview keeps more strictly to one question per turn. In 1.0.1 it sometimes asked for two things at once.
+- It gives fewer examples in its questions, and it does not suggest a memory to you.
+- A printed page for an apology or bad news holds the full script, not cards.
+
 ## 1.0.1 (2026-12-30)
 
 - For an apology or bad news, you practice from the full script, not from cards.
