@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2 (2026-12-30)
+
+- The instructions are the same as in 0.2.0.
+- The plugin and the README name the author.
+
 ## 0.2.1 (2026-12-30)
 
 - The instructions are the same as in 0.2.0.
