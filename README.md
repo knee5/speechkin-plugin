@@ -4,7 +4,9 @@
 
 **You remember the moment. Speechkin helps you tell it.**
 
-Speechkin is a free set of instructions for the AI app you already use: ChatGPT, Claude, Gemini or Grok. It interviews you, one short question at a time, and turns your answers into a wedding toast, a eulogy, a retirement speech or a birthday speech. You get a word count, a speaking time and cue cards.
+Speechkin is a free set of instructions for the AI app you already use: ChatGPT, Claude, Gemini or Grok. It interviews you, one short question at a time, writes your speech in your own words, and helps you practice it.
+
+It covers every kind of speech: a toast, a eulogy, an award, a pitch, a keynote, a class talk, an apology, bad news for a team, or a minute that you did not prepare.
 
 ## What it does
 
@@ -57,10 +59,12 @@ claude plugin install speechkin@speechkin
 
 ## How it works
 
-1. **It listens.** One question per turn. It stays with a good detail before it asks for another story.
+1. **It listens.** One question per turn. It stays with a good detail before it asks for another story. Say “go deep” for a long talk, and it asks until the point, the proof and the hardest objection are clear.
 2. **It respects what you leave out.** Name a topic, and it stays out of the questions, the speech and the cards.
 3. **It shapes, and you own the facts.** It may reorder and tighten. It is told not to add a fact, a reason or a feeling.
 4. **It prefers a short true speech to a padded one.**
+5. **It finds your style.** Give it something you wrote, or pick one of three openings. If your app can search the web, it can study a style or a custom and show its links.
+6. **It coaches you.** It marks pauses and stress, plans your practice for the days you have, corrects the time with your own pace, and gives you one or two things to fix after each run.
 
 The rules follow public advice on speeches: [sources](docs/sources.md).
 
@@ -69,10 +73,11 @@ The rules follow public advice on speeches: [sources](docs/sources.md).
 - An AI app can make mistakes and can add a detail that you did not give. Check each name, date and quote. If a line is not yours, tell it to remove the line.
 - In tests by hand of versions 0.1.1 and 0.1.2, ChatGPT wrote an invented story when the person insisted. Claude, Gemini and Grok declined. With version 0.2.0, ChatGPT declined too, three times in each of two chats. That is a small sample, not a promise.
 - The speaking time is an estimate. Read the speech aloud.
+- It can judge a voice only from sound and a posture only from video. Not every app can open a recording. Where the app cannot, it gives you a way to check your own video.
 
 ## Privacy
 
-It is one text file. It runs no code, has no server and sends nothing to Speechkin. Your chat stays in the app you choose, under the rules of that app.
+It is text only. It runs no code, has no server and sends nothing to Speechkin. If you ask for research, your AI app may search the web. Speechkin tells it to use general words only and no private names or details. Your chat stays in the app you choose, under the rules of that app.
 
 ## Tests
 

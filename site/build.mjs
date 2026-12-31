@@ -108,7 +108,7 @@ const example = [["The memory", turns[asked - 1]], ["Speechkin asks", turns[aske
 const [, draft, time] = turns.at(-1).match(/^([\s\S]+?)\n\nLength: .* = \d+ words, (about \d+ seconds)/) ?? [];
 check(asked > 0 && draft, "examples/birthday.md has another shape");
 
-const homeDescription = "Speechkin is a free plugin for the AI app you already use. It interviews you, one question at a time, and turns your answers into a wedding toast, a eulogy, or a retirement or birthday speech.";
+const homeDescription = "Speechkin is a free plugin for the AI app you already use. It interviews you, writes your speech from your own words, and helps you practice it. For any speech, from a wedding toast to a keynote.";
 
 write("index.html", page({
   path: "/",
@@ -124,7 +124,7 @@ write("index.html", page({
   main: `<div class="wide hero" id="plugin">
 <section>
 <h1>You remember the moment. <em>Speechkin helps you tell it.</em></h1>
-<p class="lead">Free instructions for ChatGPT, Claude, Gemini or Grok. They interview you, one question at a time, and turn your memories into a wedding toast, eulogy, retirement or birthday speech.</p>
+<p class="lead">Free instructions for ChatGPT, Claude, Gemini or Grok. They interview you, one question at a time, write your speech from your own words, and help you practice it. For a toast, a eulogy, a pitch, a keynote or any other speech.</p>
 <div class="copy">
 <button type="button" id="copy" class="button">Copy the instructions</button>
 <p id="copy-status" role="status">Paste them into a new chat in ChatGPT, Claude, Gemini or Grok and press Send. You install nothing.</p>
@@ -168,9 +168,9 @@ ${draft.split("\n\n").map(p => `<p>${esc(p)}</p>`).join("\n")}
 </section>
 
 <section class="wide points" aria-label="How it works">
-<div><h2>It asks one question at a time</h2><p>It stays with a good detail before it asks for another story.</p></div>
-<div><h2>You choose what stays out</h2><p>Name a topic, and it is told to keep it out of the questions, the speech and the cue cards.</p></div>
-<div><h2>It starts with your real memories</h2><p>It is told not to pad. An AI app can still make mistakes, so check each name, date and quote.</p></div>
+<div><h2>It asks until it finds the good part</h2><p>One question at a time. For a big talk, ask it to go deep.</p></div>
+<div><h2>It works from what you tell it</h2><p>It is told to invent nothing and to leave out the topics you name. An AI app can still make mistakes, so check each name, date and quote.</p></div>
+<div><h2>It helps you practice</h2><p>It marks the pauses and the words to stress, fits the length to your own pace, and gives feedback after a practice run.</p></div>
 </section>
 
 <div class="founder">

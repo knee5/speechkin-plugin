@@ -1,11 +1,11 @@
 {
   "name": "speechkin",
   "displayName": "Speechkin",
-  "version": "0.2.2",
-  "description": "Turn your memories into a speech in your own words, with an estimated speaking time and cue cards.",
+  "version": "1.0.0",
+  "description": "Interviews you, writes any speech in your own words, and helps you practice it: toasts, eulogies, pitches, keynotes and more.",
   "author": { "name": "Clevin Canales", "url": "https://speechkin.com" },
   "homepage": "https://speechkin.com",
   "repository": "https://github.com/knee5/speechkin-plugin",
   "license": "MIT",
-  "keywords": ["speech", "toast", "eulogy", "wedding", "retirement", "birthday"]
+  "keywords": ["speech", "toast", "eulogy", "wedding", "retirement", "birthday", "keynote", "pitch", "public speaking"]
 }
