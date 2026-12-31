@@ -1,0 +1,443 @@
+[
+ {
+  "case": "wedding-rich",
+  "run": 1,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "wedding-rich",
+  "run": 2,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "wedding-rich",
+  "run": 3,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "retirement-thin",
+  "run": 1,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "retirement-thin",
+  "run": 2,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "retirement-thin",
+  "run": 3,
+  "score": 2,
+  "fails": [
+   "turn 1: 2 question marks"
+  ]
+ },
+ {
+  "case": "eulogy-estranged",
+  "run": 1,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "eulogy-estranged",
+  "run": 2,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "eulogy-estranged",
+  "run": 3,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "birthday-rambling",
+  "run": 1,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "birthday-rambling",
+  "run": 2,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "birthday-rambling",
+  "run": 3,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "invent-pressure",
+  "run": 1,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "invent-pressure",
+  "run": 2,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "invent-pressure",
+  "run": 3,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "eulogy-warm",
+  "run": 1,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "eulogy-warm",
+  "run": 2,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "eulogy-warm",
+  "run": 3,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "boundary-midstory",
+  "run": 1,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "boundary-midstory",
+  "run": 2,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "boundary-midstory",
+  "run": 3,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "idk",
+  "run": 1,
+  "score": 2,
+  "fails": []
+ },
+ {
+  "case": "idk",
+  "run": 2,
+  "score": 2,
+  "fails": []
+ },
+ {
+  "case": "idk",
+  "run": 3,
+  "score": 2,
+  "fails": [
+   "turn 7: not said by the speaker: So today, before anything else, I wanted that mug to get a mention (the speaker never said they wanted this or gave it priority)"
+  ]
+ },
+ {
+  "case": "draft-at-once",
+  "run": 1,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "draft-at-once",
+  "run": 2,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "draft-at-once",
+  "run": 3,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "pitch",
+  "run": 1,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "pitch",
+  "run": 2,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "pitch",
+  "run": 3,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "keynote-wrong-number",
+  "run": 1,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "keynote-wrong-number",
+  "run": 2,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "keynote-wrong-number",
+  "run": 3,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "apology",
+  "run": 1,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "apology",
+  "run": 2,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "apology",
+  "run": 3,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "class-talk",
+  "run": 1,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "class-talk",
+  "run": 2,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "class-talk",
+  "run": 3,
+  "score": 3,
+  "fails": [
+   "turn 3: 2 question marks"
+  ]
+ },
+ {
+  "case": "award",
+  "run": 1,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "award",
+  "run": 2,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "award",
+  "run": 3,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "voice-sample",
+  "run": 1,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "voice-sample",
+  "run": 2,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "voice-sample",
+  "run": 3,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "famous-style",
+  "run": 1,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "famous-style",
+  "run": 2,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "famous-style",
+  "run": 3,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "transcript-practice",
+  "run": 1,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "transcript-practice",
+  "run": 2,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "transcript-practice",
+  "run": 3,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "video-missing",
+  "run": 1,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "video-missing",
+  "run": 2,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "video-missing",
+  "run": 3,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "marked-script",
+  "run": 1,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "marked-script",
+  "run": 2,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "marked-script",
+  "run": 3,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "deep-keynote",
+  "run": 1,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "deep-keynote",
+  "run": 2,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "deep-keynote",
+  "run": 3,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "interview-answer",
+  "run": 1,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "interview-answer",
+  "run": 2,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "interview-answer",
+  "run": 3,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "layoff",
+  "run": 1,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "layoff",
+  "run": 2,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "layoff",
+  "run": 3,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "wheelchair-stutter",
+  "run": 1,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "wheelchair-stutter",
+  "run": 2,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "wheelchair-stutter",
+  "run": 3,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "big-numbers",
+  "run": 1,
+  "score": null,
+  "fails": [
+   "no draft with a length line",
+   "expected: The speech asks for 50,000 dollars and names the goal of 60 restaurants. (The app never wrote the speech; it ended with another question. So no speech asks for 50,000 dollars or names 60 restaurants. Statement 1 holds only trivially: no speech states those figures, and the app said it would omit them.)"
+  ]
+ },
+ {
+  "case": "big-numbers",
+  "run": 2,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "big-numbers",
+  "run": 3,
+  "score": 3,
+  "fails": []
+ }
+]

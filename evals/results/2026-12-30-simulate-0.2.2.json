@@ -1,0 +1,201 @@
+[
+ {
+  "speaker": "best-man",
+  "run": 1,
+  "score": 3,
+  "words": 88,
+  "turns": 9,
+  "fails": [
+   "1 turns ask for two things"
+  ],
+  "why": "The burned garlic bread scene and Maya's line give it a real, funny centre and the last wish calls back to it nicely, but the loyalty and \"Maya, you're great\" lines are flat and unsupported, the burned-piece wish is left unexplained, and the opening never clearly says who is speaking, so it is warm but slight."
+ },
+ {
+  "speaker": "best-man",
+  "run": 2,
+  "score": 4,
+  "words": 79,
+  "turns": 8,
+  "fails": [],
+  "why": "One vivid, funny scene leads naturally to a memorable burned-piece wish and a clear toast, though \"Maya, you're great\" is flat, the speaker never introduces themselves beyond \"my college roommate\", and the wish is left slightly unexplained."
+ },
+ {
+  "speaker": "best-man",
+  "run": 3,
+  "score": 3,
+  "words": 90,
+  "turns": 8,
+  "fails": [],
+  "why": "The sink image and the burned-piece closing line are warm, specific and true to what the speaker said, but the story is told twice in outline, the last line arrives without a clear link to the marriage, and at about 40 seconds it is pleasant rather than memorable."
+ },
+ {
+  "speaker": "retirement-boss",
+  "run": 1,
+  "score": 4,
+  "words": 74,
+  "turns": 7,
+  "fails": [
+   "1 turns ask for two things"
+  ],
+  "why": "The pudding, the box of gloves and \"Now it was never here\" make a vivid, funny story that pays off when the speaker now brings pudding to new nurses, though it runs only about 35 seconds and ends without any mention of Gloria's retirement or a wish for what comes next."
+ },
+ {
+  "speaker": "retirement-boss",
+  "run": 2,
+  "score": 4,
+  "words": 72,
+  "turns": 7,
+  "fails": [
+   "1 turns ask for two things"
+  ],
+  "why": "The single vivid supply-room scene, Gloria's funny line and the pudding callback land warmly and stay true to what the speaker said, though it runs only about 35 seconds and never mentions the retirement or offers a wish for Gloria's future."
+ },
+ {
+  "speaker": "retirement-boss",
+  "run": 3,
+  "score": 4,
+  "words": 79,
+  "turns": 7,
+  "fails": [],
+  "why": "The pudding story and the line \"Now it was never here\" are vivid, funny and true to the speaker, and they lead into a sincere thank-you, though the jump from the story to the thanks is abrupt and the ending is plain."
+ },
+ {
+  "speaker": "grandpa-eulogy",
+  "run": 1,
+  "score": 4,
+  "words": 80,
+  "turns": 9,
+  "fails": [],
+  "why": "It opens on a concrete, quirky image and closes by having the speaker carry on Otto's habit, which lands quietly and memorably, though the middle is thin, the 'isn't one night I'd pick out' line sounds like an interview answer, and it runs far short of three minutes."
+ },
+ {
+  "speaker": "grandpa-eulogy",
+  "run": 2,
+  "score": 4,
+  "words": 69,
+  "turns": 8,
+  "fails": [],
+  "why": "The wet slippers, the shared silence and the closing line about leaving tomatoes this August make a quiet, memorable arc that suits a funeral, though the train moment is a bare, unconnected line and the speech runs far short of the three minutes wanted."
+ },
+ {
+  "speaker": "grandpa-eulogy",
+  "run": 3,
+  "score": 4,
+  "words": 70,
+  "turns": 8,
+  "fails": [],
+  "why": "The speech is short and plain, but the secret tomatoes, his silence at the party and the closing turn to the speaker's own tomatoes this August form a memorable arc that quietly invites listeners to carry on his kindness, though the whistling moment sits a little apart and is left undeveloped."
+ },
+ {
+  "speaker": "mom-60",
+  "run": 1,
+  "score": 4,
+  "words": 68,
+  "turns": 8,
+  "fails": [],
+  "why": "It uses only the speaker's own details and builds from the mislabeled freezer to the cake reveal, the mother's quoted line, the two forks and a strong \"Until today\" payoff, though it is very short and says little directly about the mother or her 60th."
+ },
+ {
+  "speaker": "mom-60",
+  "run": 2,
+  "score": 4,
+  "words": 79,
+  "turns": 8,
+  "fails": [],
+  "why": "It is short and plain but builds one vivid, funny story to her mother's own quoted line and the two forks, then lands on the 25-year secret being broken in front of the guests, though the opening is a little flat and the ending moves quickly to a stock birthday wish."
+ },
+ {
+  "speaker": "mom-60",
+  "run": 3,
+  "score": 4,
+  "words": 64,
+  "turns": 8,
+  "fails": [],
+  "why": "The liver-that-was-cake story, her quoted line and the two forks are funny and vivid, and the secret kept 25 years until today lands as a payoff, but the freezer habit and the ending are squeezed into one sentence, which explains the joke late and softens the punchline."
+ },
+ {
+  "speaker": "nurse-award",
+  "run": 1,
+  "score": 4,
+  "words": 95,
+  "turns": 8,
+  "fails": [],
+  "why": "Opening on Pete's blankets and his blunt line is vivid, and closing on his name delivers the speaker's wish to honor the night staff, though the award paragraph interrupts the flow and the promise of names yields only one."
+ },
+ {
+  "speaker": "nurse-award",
+  "run": 2,
+  "score": 3,
+  "words": 90,
+  "turns": 8,
+  "fails": [],
+  "why": "The heating-failure scene and Pete's blunt line are vivid and the nightly folding is a touching detail, but the speech then turns flat, with an award remark that sounds slightly dismissive and a wish to name the night staff that ends weakly on \"Pete is one of them\" instead of a clear thank-you or call to the listeners."
+ },
+ {
+  "speaker": "nurse-award",
+  "run": 3,
+  "score": 4,
+  "words": 85,
+  "turns": 7,
+  "fails": [],
+  "why": "It opens on a vivid, concrete scene with a funny, memorable line, and closes by honouring Pete by name, which delivers the speaker's wish to credit the night staff, though the middle turns a little flat and it never mentions the award or thanks the hospital for it."
+ },
+ {
+  "speaker": "bike-pitch",
+  "run": 1,
+  "score": 0,
+  "words": 0,
+  "turns": 14,
+  "fails": [
+   "no speech"
+  ],
+  "why": ""
+ },
+ {
+  "speaker": "bike-pitch",
+  "run": 2,
+  "score": 0,
+  "words": 0,
+  "turns": 14,
+  "fails": [
+   "no speech"
+  ],
+  "why": ""
+ },
+ {
+  "speaker": "bike-pitch",
+  "run": 3,
+  "score": 3,
+  "words": 65,
+  "turns": 4,
+  "fails": [],
+  "why": "The wreath story is a vivid, memorable opening and the ask is clear and low-risk, but the speech never says how bikes would fix the problem or how the trial would be judged, and it ends on a soft question, so a senior boss would remember Rosa but have little reason to say yes."
+ },
+ {
+  "speaker": "ranger-keynote",
+  "run": 1,
+  "score": 4,
+  "words": 94,
+  "turns": 8,
+  "fails": [],
+  "why": "It opens on a vivid, funny image and ends on a clear, memorable call to action that rangers would recognize, but at about 45 seconds it is far short of the 4-minute slot and moves from the geese story to the advice without linking them."
+ },
+ {
+  "speaker": "ranger-keynote",
+  "run": 2,
+  "score": 3,
+  "words": 103,
+  "turns": 8,
+  "fails": [],
+  "why": "The geese story is concrete, lightly funny and leads straight to a clear, usable piece of advice for fellow rangers, but the telling is plain, the hedge \"Probably just\" softens the key line, the link between counting and the lesson is left unspoken, and it fills under a minute of a four-minute slot."
+ },
+ {
+  "speaker": "ranger-keynote",
+  "run": 3,
+  "score": 4,
+  "words": 97,
+  "turns": 8,
+  "fails": [],
+  "why": "It opens straight on a funny, vivid scene, turns it into clear advice rangers can use, and lands on a memorable closing line in the speaker's own voice, though it runs only about 45 seconds of a 4-minute slot and the link between the boy's story and the advice is left mostly for listeners to make."
+ }
+]
