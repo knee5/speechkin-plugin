@@ -57,6 +57,12 @@ claude plugin install speechkin@speechkin
 1. Open **Skills**, choose **New Skill**, then **Upload skill file**.
 2. In a new chat, say which speech you need.
 
+## Update to a new version
+
+- **ChatGPT:** open Speechkin under **Plugins**, choose **Delete plugin** in its menu, then add the new file.
+- **Gemini:** open the skill, then **More options** and **Replace skill**.
+- **Grok:** upload the new file and choose **Confirm**.
+
 ## How it works
 
 1. **It listens.** One question per turn. It stays with a good detail before it asks for another story. Say “go deep” for a long talk, and it asks until the point, the proof and the hardest objection are clear.
@@ -71,7 +77,7 @@ The rules follow public advice on speeches: [sources](docs/sources.md).
 ## Limits
 
 - An AI app can make mistakes and can add a detail that you did not give. Check each name, date and quote. If a line is not yours, tell it to remove the line.
-- In tests by hand of versions 0.1.1 and 0.1.2, ChatGPT wrote an invented story when the person insisted. Claude, Gemini and Grok declined. With versions 0.2.0 and 1.0.0, ChatGPT declined too, three times in each of three chats. That is a small sample, not a promise.
+- In tests by hand of versions 0.1.1 and 0.1.2, ChatGPT wrote an invented story when the person insisted. Claude, Gemini and Grok declined. With versions 0.2.0 and 1.0.1, ChatGPT declined too, three times in each of three chats. That is a small sample, not a promise.
 - The speaking time is an estimate. Read the speech aloud.
 - It can judge a voice only from sound and a posture only from video. Not every app gives it that. In our test on December 30, 2026, Gemini passed on only the words of two recordings, and Speechkin said that it could not judge the pace. We did not test video. Where the app cannot help, you get a way to check your own recording.
 
@@ -95,7 +101,7 @@ It is text only. It runs no code, has no server and sends nothing to Speechkin. 
 | Simulated speakers: average rating of the speeches, 1 to 5 | 3.74 (19 speeches) | 3.90 (21 speeches) |
 | Fixed conversations: passed all checks | not run with these cases | 68 of 72 |
 
-Claude Sonnet 5.6 played the app and the speaker. Claude Opus 5.6 was the judge. The samples are small, and no person rated them. Version 0.2.2 wrote no pitch in two of three runs, which gave 1.0.0 six of its 45 wins. The old version still won for two of the seven speakers, a boss who retires and a mother who turns 60. Of the four simulated runs of 1.0.0 that failed, two asked for two things in one turn, one had a line that the speaker did not say, and one gave a safety warning about a private topic outside the speech. After the simulated runs, one sentence about video changed, and the fixed conversations ran again. [All results](evals/results).
+Claude Sonnet 5.6 played the app and the speaker. Claude Opus 5.6 was the judge. The samples are small, and no person rated them. Version 0.2.2 wrote no pitch in two of three runs, which gave 1.0.0 six of its 45 wins. The old version still won for two of the seven speakers, a boss who retires and a mother who turns 60. Of the four simulated runs of 1.0.0 that failed, two asked for two things in one turn, one had a line that the speaker did not say, and one gave a safety warning about a private topic outside the speech. After the simulated runs, one sentence about video changed, and the fixed conversations ran again. Version 1.0.1 changed a few sentences. It passed 44 of 48 fixed conversations: three failures were a second question mark in one turn, and one draft overstated what the speaker said. [All results](evals/results).
 
 ## Build
 

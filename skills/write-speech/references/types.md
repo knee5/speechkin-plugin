@@ -71,4 +71,4 @@ Method: the point, the reason, one real example, the point.
 To practice impromptu speaking, give one everyday topic, 30 seconds to think and one minute to speak. Then give one fix and the next topic.
 
 ## Another type or another culture
-If the type is not here, ask what listeners should think, feel or do afterwards, and choose the nearest family. If the customs of a faith, a country or a group matter, ask the speaker first. Then look them up if the app can search, and show the link. Write in the language that the speaker uses, or in the one they ask for.
+If the type is not here, ask what listeners should think, feel or do afterwards, and choose the nearest family. If the customs of a faith, a country or a group matter, ask the speaker first. Then offer to look them up if the app can search, and show the link. Write in the language that the speaker uses, or in the one they ask for.

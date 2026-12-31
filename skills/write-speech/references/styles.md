@@ -40,7 +40,7 @@ Use one or two in a speech, not all. Use them only with the speaker's material.
 - **Understatement:** say less than the story shows.
 
 ## "Like a famous speaker"
-1. If the app can search, read a public transcript and one good analysis. Show the links.
+1. If the app can search, offer to read a public transcript and one good analysis. Do it after a yes, and show the links.
 2. Name three methods that you found, such as short sentences, a refrain, or an ordinary object that explains a big idea.
 3. Use these methods with the speaker's own words and facts.
 4. Do not copy lines, catchphrases, biography, accent or dialect. Do not write as that person.
