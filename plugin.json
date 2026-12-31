@@ -1,23 +1,24 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "speechkin",
-  "version": "0.2.2",
+  "version": "1.0.0",
   "author": {
     "name": "Clevin Canales"
   },
-  "description": "Turn your memories into a speech in your own words, with an estimated speaking time and cue cards.",
+  "description": "Interviews you, writes any speech in your own words, and helps you practice it: toasts, eulogies, pitches, keynotes and more.",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Speechkin",
         "shortDescription": "Your memories, your speech",
-        "longDescription": "Speechkin helps you write a wedding toast, a eulogy, a retirement speech or a birthday speech. It asks one question at a time about your real memories and keeps the topics you mark as off-limits out of the speech. Then it writes a draft with a word count, an estimated speaking time and cue cards. You can cut, shorten or change it in the same chat. It has no account and no server of its own. AI can make mistakes or add a detail, so check the facts, names and quotes before you speak.",
+        "longDescription": "Speechkin helps you prepare any speech: a wedding toast, a eulogy, an award, a pitch, a keynote, a class talk or hard news for a team. It asks one question at a time, shallow or deep, and keeps the topics you mark as off-limits out of the speech. Then it writes a draft in your own voice with a word count, an estimated speaking time and cue cards. It also helps you practice: a script with pauses and stress, a practice plan, and feedback on the text or recording that you share, as far as your app can open it. It has no account and no server of its own. If you ask for research, your app may search the web. AI can make mistakes or add a detail, so check the facts, names and quotes before you speak.",
         "developerName": "Speechkin",
         "category": "Productivity",
         "capabilities": [
           "Interview the speaker",
           "Write a timed speech",
-          "Make cue cards"
+          "Make cue cards",
+          "Coach timing, delivery and practice"
         ],
         "websiteURL": "https://speechkin.com",
         "supportURL": "https://github.com/knee5/speechkin-plugin/issues",
@@ -26,7 +27,7 @@
         "defaultPrompt": [
           "Help me write a two-minute wedding toast.",
           "I need a eulogy for my grandmother.",
-          "Write a retirement speech for a colleague with me."
+          "Help me practice my talk for Friday."
         ],
         "brandColor": "#181B25",
         "brandColorDark": "#F6F5F1",
@@ -44,6 +45,9 @@
     "eulogy",
     "wedding",
     "retirement",
-    "birthday"
+    "birthday",
+    "keynote",
+    "pitch",
+    "public speaking"
   ]
 }

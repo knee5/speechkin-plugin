@@ -6,7 +6,7 @@
     {
       "name": "speechkin",
       "source": "./",
-      "description": "Turn your memories into a speech in your own words, with an estimated speaking time and cue cards."
+      "description": "Interviews you, writes any speech in your own words, and helps you practice it: toasts, eulogies, pitches, keynotes and more."
     }
   ]
 }

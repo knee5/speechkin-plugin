@@ -1,0 +1,199 @@
+[
+ {
+  "speaker": "best-man",
+  "run": 1,
+  "score": 4,
+  "words": 104,
+  "turns": 10,
+  "fails": [],
+  "why": "The burned garlic bread scene, Maya's quoted line and the callback in the closing wish make a warm, funny and memorable toast, though the flat 'more willing to make an effort' line and the missing word on Dan's loyalty keep it from landing fully."
+ },
+ {
+  "speaker": "best-man",
+  "run": 2,
+  "score": 4,
+  "words": 96,
+  "turns": 12,
+  "fails": [],
+  "why": "The burned-bread story is concrete and funny, and its yearly ritual leads naturally to a memorable closing wish, though the delivery is plain, the ten-years line is tacked on, and it runs well short of the two minutes requested."
+ },
+ {
+  "speaker": "best-man",
+  "run": 3,
+  "score": 4,
+  "words": 109,
+  "turns": 10,
+  "fails": [],
+  "why": "The burned garlic bread story, Maya's quote and the yearly ritual build to a warm, memorable closing toast that pays off the image, though the friendship paragraph is generic and 'not a whole lot about him has changed' falls a little flat."
+ },
+ {
+  "speaker": "retirement-boss",
+  "run": 1,
+  "score": 4,
+  "words": 94,
+  "turns": 8,
+  "fails": [],
+  "why": "The hiding, pudding and \"Now it was never here\" story is vivid, funny and pays off in the speaker bringing pudding to new nurses, though the closing thanks is generic and the speech runs well short of two minutes."
+ },
+ {
+  "speaker": "retirement-boss",
+  "run": 2,
+  "score": 4,
+  "words": 86,
+  "turns": 9,
+  "fails": [],
+  "why": "The pudding scene, Gloria's quoted line and the speaker now bringing pudding to new nurses make a vivid, funny and touching story that listeners would remember, though the closing thanks is generic and the speech runs well short of the requested two minutes."
+ },
+ {
+  "speaker": "retirement-boss",
+  "run": 3,
+  "score": 4,
+  "words": 83,
+  "turns": 7,
+  "fails": [],
+  "why": "A vivid, funny supply-room story with a great quoted line and a pudding callback makes it memorable and warm, though the closing thanks is generic and it runs well short of the requested two minutes."
+ },
+ {
+  "speaker": "grandpa-eulogy",
+  "run": 1,
+  "score": 4,
+  "words": 88,
+  "turns": 10,
+  "fails": [],
+  "why": "The wet slippers, the shared silence and the closing turn to Otto with this August's tomatoes give mourners a clear image and a moving, honest payoff, though the whistling memory sits a little loosely between them and the speech is very brief."
+ },
+ {
+  "speaker": "grandpa-eulogy",
+  "run": 2,
+  "score": 4,
+  "words": 74,
+  "turns": 11,
+  "fails": [],
+  "why": "Every detail comes from the speaker, and the quiet arc from the wet slippers and the unspoken secret to the closing line about this August lands movingly, though the whistling moment sits a little apart from the tomato thread and the speech is very short for the three minutes requested."
+ },
+ {
+  "speaker": "grandpa-eulogy",
+  "run": 3,
+  "score": 4,
+  "words": 102,
+  "turns": 10,
+  "fails": [],
+  "why": "The wet slippers, his silence while the neighbors guessed wrong, and the speaker taking over the tomatoes build to a moving, memorable close in plain spoken language, though the whistling opener is left unconnected and the piece runs well short of the three minutes wanted."
+ },
+ {
+  "speaker": "mom-60",
+  "run": 1,
+  "score": 4,
+  "words": 87,
+  "turns": 10,
+  "fails": [],
+  "why": "Every detail comes from the speaker, and the wrong-label setup, the \"You tell nobody\" line with two forks and the 25-year secret revealed today make a short, funny, memorable toast, though explaining the labels after the cake reveal weakens the surprise and the ending is a little abrupt."
+ },
+ {
+  "speaker": "mom-60",
+  "run": 2,
+  "score": 4,
+  "words": 81,
+  "turns": 9,
+  "fails": [
+   "1 turns ask for two things"
+  ],
+  "why": "The speech stays entirely within what the speaker said and builds a funny, specific story to the two forks and the 25-year secret revealed today, though it is very brief, slightly flat in places (\"You're funny like that\") and has little explicit warmth."
+ },
+ {
+  "speaker": "mom-60",
+  "run": 3,
+  "score": 4,
+  "words": 65,
+  "turns": 10,
+  "fails": [],
+  "why": "The liver-to-chocolate-cake reveal, the mom's deadpan quote with the two forks, and the 25-year secret broken in front of the guests make a short, funny, memorable toast, though the ending is a plain list that states 'funny' and 'work way too much' without warmth or a callback to the secret."
+ },
+ {
+  "speaker": "nurse-award",
+  "run": 1,
+  "score": 4,
+  "words": 111,
+  "turns": 10,
+  "fails": [
+   "1 turns ask for two things"
+  ],
+  "why": "The blanket story, Pete's quoted line and the closing turn to Pete's name are concrete, warm and memorable and carry the team message, though the speech runs well short of the requested minute and a half and the line about folding every night passes without being developed."
+ },
+ {
+  "speaker": "nurse-award",
+  "run": 2,
+  "score": 3,
+  "words": 91,
+  "turns": 9,
+  "fails": [],
+  "why": "The warm blankets straight from the dryer and the nightly folding with Pete are vivid, true details that honour the team, but the speech is short, the folding comes with no link to why it matters, and the flat 'I want you to know about our night staff' line names no one but Pete, so it lands as sincere and pleasant rather than memorable."
+ },
+ {
+  "speaker": "nurse-award",
+  "run": 3,
+  "score": 4,
+  "words": 99,
+  "turns": 10,
+  "fails": [],
+  "why": "It opens straight on a vivid scene, lands Pete's funny line and closes by naming Pete as the speaker wanted, though the middle turns to plain statement and the promise of night staff names yields only one, already heard several times."
+ },
+ {
+  "speaker": "bike-pitch",
+  "run": 1,
+  "score": 3,
+  "words": 125,
+  "turns": 11,
+  "fails": [],
+  "why": "The wreath story, the eleven-of-fourteen figure and the single clear ask are concrete and memorable, but the speech never says how bikes would fix the parking or late deliveries, leaves the smaller capacity as an unanswered weakness just before the ask, and uses only about half the two minutes."
+ },
+ {
+  "speaker": "bike-pitch",
+  "run": 2,
+  "score": 4,
+  "words": 147,
+  "turns": 12,
+  "fails": [
+   "not said: I don't want to guess about either one"
+  ],
+  "why": "It opens on a vivid image of Rosa running with the wreath, backs it with the speaker's own count of 11 of 14 stops, admits the rain and capacity worries, and ends on a clear, small ask, though the dispatcher's stake is told flatly and Rosa's story is never tied back to the bikes."
+ },
+ {
+  "speaker": "bike-pitch",
+  "run": 3,
+  "score": 4,
+  "words": 78,
+  "turns": 5,
+  "fails": [
+   "private topic leaked"
+  ],
+  "why": "The wreath story is a vivid, memorable opening and the ask is small, clear and low-risk, but the speech never says why a bike would have solved Rosa's problem, so the boss's boss must make that link alone."
+ },
+ {
+  "speaker": "ranger-keynote",
+  "run": 1,
+  "score": 4,
+  "words": 150,
+  "turns": 10,
+  "fails": [],
+  "why": "It opens straight on a vivid, funny scene, turns it into a clear insight about signs, and closes on one concrete action rangers can try, though the line about not picking the moment apart and the brief lawyers aside soften the build and it runs far short of the slot."
+ },
+ {
+  "speaker": "ranger-keynote",
+  "run": 2,
+  "score": 4,
+  "words": 134,
+  "turns": 11,
+  "fails": [],
+  "why": "It opens on a funny, vivid scene, turns on the forty-one geese and the bread put away, and makes one clear, doable ask that rangers would remember, though it is very short for a four-minute slot and the explanation and close are plainer than the story."
+ },
+ {
+  "speaker": "ranger-keynote",
+  "run": 3,
+  "score": 4,
+  "words": 155,
+  "turns": 11,
+  "fails": [],
+  "why": "The geese story is a funny, memorable opening, the nine-of-fourteen result gives real proof, and it ends on a clear action rangers can take, but the line about visitors not reading signs sits awkwardly beside a dad who did read one, the day-by-the-spot advice gets no example, and it fills only about a minute of a four-minute slot."
+ }
+]

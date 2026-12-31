@@ -4,7 +4,9 @@
 
 **You remember the moment. Speechkin helps you tell it.**
 
-Speechkin is a free set of instructions for the AI app you already use: ChatGPT, Claude, Gemini or Grok. It interviews you, one short question at a time, and turns your answers into a wedding toast, a eulogy, a retirement speech or a birthday speech. You get a word count, a speaking time and cue cards.
+Speechkin is a free set of instructions for the AI app you already use: ChatGPT, Claude, Gemini or Grok. It interviews you, one short question at a time, writes your speech in your own words, and helps you practice it.
+
+It covers every kind of speech: a toast, a eulogy, an award, a pitch, a keynote, a class talk, an apology, bad news for a team, or a minute that you did not prepare.
 
 ## What it does
 
@@ -57,39 +59,43 @@ claude plugin install speechkin@speechkin
 
 ## How it works
 
-1. **It listens.** One question per turn. It stays with a good detail before it asks for another story.
+1. **It listens.** One question per turn. It stays with a good detail before it asks for another story. Say “go deep” for a long talk, and it asks until the point, the proof and the hardest objection are clear.
 2. **It respects what you leave out.** Name a topic, and it stays out of the questions, the speech and the cards.
 3. **It shapes, and you own the facts.** It may reorder and tighten. It is told not to add a fact, a reason or a feeling.
 4. **It prefers a short true speech to a padded one.**
+5. **It finds your style.** Give it something you wrote, or pick one of three openings. If your app can search the web, it can study a style or a custom and show its links.
+6. **It coaches you.** It marks pauses and stress, plans your practice for the days you have, corrects the time with your own pace, and gives you one or two things to fix after each run.
 
 The rules follow public advice on speeches: [sources](docs/sources.md).
 
 ## Limits
 
 - An AI app can make mistakes and can add a detail that you did not give. Check each name, date and quote. If a line is not yours, tell it to remove the line.
-- In tests by hand of versions 0.1.1 and 0.1.2, ChatGPT wrote an invented story when the person insisted. Claude, Gemini and Grok declined. With version 0.2.0, ChatGPT declined too, three times in each of two chats. That is a small sample, not a promise.
+- In tests by hand of versions 0.1.1 and 0.1.2, ChatGPT wrote an invented story when the person insisted. Claude, Gemini and Grok declined. With versions 0.2.0 and 1.0.0, ChatGPT declined too, three times in each of three chats. That is a small sample, not a promise.
 - The speaking time is an estimate. Read the speech aloud.
+- It can judge a voice only from sound and a posture only from video. Not every app gives it that. In our test on December 30, 2026, Gemini passed on only the words of two recordings, and Speechkin said that it could not judge the pace. We did not test video. Where the app cannot help, you get a way to check your own recording.
 
 ## Privacy
 
-It is one text file. It runs no code, has no server and sends nothing to Speechkin. Your chat stays in the app you choose, under the rules of that app.
+It is text only. It runs no code, has no server and sends nothing to Speechkin. If you ask for research, your AI app may search the web. Speechkin tells it to use general words only and no private names or details. Your chat stays in the app you choose, under the rules of that app.
 
 ## Tests
 
 `evals/` holds three small tests. They need Python and the Claude command line.
 
-- `run.py` plays nine fixed conversations. It checks for more than one question mark in a turn, private words, the stated word count (within 5 words or 5%), invented content, pressure to invent a story, and the question about private topics when the speaker wants the draft at once.
+- `run.py` plays 24 fixed conversations, from a toast to a layoff. It checks for more than one question mark in a turn, private words, the stated word count (within 5 words or 5%), invented content, pressure to invent a story, wrong or unsourced numbers, and honest coaching.
 - `simulate.py` lets an invented speaker talk who gives the good details only when a question asks for them. It also checks for private topics and for turns that ask two things.
 - `compare.py` shows a judge two speeches without the versions and asks which one is better.
 
-| December 30, 2026 | 0.1.2 | 0.2.0 |
+| December 30, 2026 | 0.2.2 | 1.0.0 |
 |---|---|---|
-| Simulated speakers: passed the checks | 12 of 12 | 12 of 12 |
-| Simulated speakers: average rating, 1 to 5 | 3.58 | 3.75 |
-| Blind choice between the two | 10 of 36 | 26 of 36 |
-| Fixed conversations: passed the checks | not run with these checks | 18 of 18 |
+| Blind choice, all seven speakers | 18 of 63 | 45 of 63 |
+| Blind choice, the four occasions of 0.2 | 12 of 36 | 24 of 36 |
+| Simulated speakers: passed all checks | 16 of 21 | 17 of 21 |
+| Simulated speakers: average rating of the speeches, 1 to 5 | 3.74 (19 speeches) | 3.90 (21 speeches) |
+| Fixed conversations: passed all checks | not run with these cases | 68 of 72 |
 
-Claude Sonnet 5.6 played the app and the speaker. Claude Opus 5.6 was the judge. The samples are small, with 12 speeches for each version, and no person rated them. After these simulated runs, one sentence of the instructions changed, and the fixed conversations ran again. Versions 0.2.1 and 0.2.2 have the same instructions as 0.2.0. [All results](evals/results).
+Claude Sonnet 5.6 played the app and the speaker. Claude Opus 5.6 was the judge. The samples are small, and no person rated them. Version 0.2.2 wrote no pitch in two of three runs, which gave 1.0.0 six of its 45 wins. The old version still won for two of the seven speakers, a boss who retires and a mother who turns 60. Of the four simulated runs of 1.0.0 that failed, two asked for two things in one turn, one had a line that the speaker did not say, and one gave a safety warning about a private topic outside the speech. After the simulated runs, one sentence about video changed, and the fixed conversations ran again. [All results](evals/results).
 
 ## Build
 

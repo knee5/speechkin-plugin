@@ -1,0 +1,8 @@
+best-man {'A': 0, 'B': 9, 'tie': 0}
+retirement-boss {'A': 6, 'B': 3, 'tie': 0}
+grandpa-eulogy {'A': 0, 'B': 9, 'tie': 0}
+mom-60 {'A': 6, 'B': 3, 'tie': 0}
+nurse-award {'A': 4, 'B': 5, 'tie': 0}
+bike-pitch {'A': 0, 'B': 9, 'tie': 0}
+ranger-keynote {'A': 2, 'B': 7, 'tie': 0}
+total {'A': 18, 'B': 45, 'tie': 0}
