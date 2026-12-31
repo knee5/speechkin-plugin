@@ -170,7 +170,7 @@ ${draft.split("\n\n").map(p => `<p>${esc(p)}</p>`).join("\n")}
 <section class="wide points" aria-label="How it works">
 <div><h2>It asks until it finds the good part</h2><p>One question at a time. For a big talk, ask it to go deep.</p></div>
 <div><h2>It works from what you tell it</h2><p>It is told to invent nothing and to leave out the topics you name. An AI app can still make mistakes, so check each name, date and quote.</p></div>
-<div><h2>It helps you practice</h2><p>It marks the pauses and the words to stress, fits the length to your own pace, and gives feedback after a practice run.</p></div>
+<div><h2>It helps you practice</h2><p>It marks the pauses and the words to stress, fits the length to your own pace, and gives feedback on a practice run. If your app cannot hear or see it, you get a way to check it yourself.</p></div>
 </section>
 
 <div class="founder">
