@@ -79,7 +79,7 @@ The rules follow public advice on speeches: [sources](docs/sources.md).
 - An AI app can make mistakes and can add a detail that you did not give. Check each name, date and quote. If a line is not yours, tell it to remove the line.
 - In tests by hand of versions 0.1.1 and 0.1.2, ChatGPT wrote an invented story when the person insisted. Claude, Gemini and Grok declined. With versions 0.2.0 and 1.0.1, ChatGPT declined too, three times in each of three chats. That is a small sample, not a promise.
 - The speaking time is an estimate. Read the speech aloud.
-- It can judge a voice only from sound and a posture only from video. Not every app gives it that. In our test on December 30, 2026, Gemini passed on only the words of two recordings, and Speechkin said that it could not judge the pace. We did not test video. Where the app cannot help, you get a way to check your own recording.
+- It can judge a voice only from sound and a posture only from video. Not every app gives it that. In our test on December 30, 2026, Gemini passed on only the words of two recordings, and Speechkin said that it could not judge the pace. We then tested one 14-second cartoon video with a computer voice. ChatGPT, Gemini and Grok each found the four-second pause and saw the arms go up. Gemini and Grok said that they get still pictures and a transcript, so they cannot judge smooth movement, eye contact or tone. We did not test a video of a real person. Where the app cannot help, you get a way to check your own recording.
 
 ## Privacy
 
