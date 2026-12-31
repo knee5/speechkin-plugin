@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.0 (2026-12-30)
+
+- Every kind of speech, not only four occasions: awards, pitches, keynotes, class talks, apologies, bad news and more.
+- A deep interview for bigger talks. It does not accept a vague answer, and it tests the hardest objection.
+- Style: it can learn your voice from a sample, offer three openings, or use the methods of a speaker you admire.
+- Research on request, if your app can search the web. It uses general words, shows its links and asks before a fact goes into the speech.
+- Coaching: a script with pauses and stress, a practice plan, your own pace, feedback after each run, hard questions, and a way to review your own video.
+- More detail in three files that the app opens when it needs them. The copied text works without them.
+
 ## 0.2.2 (2026-12-30)
 
 - The instructions are the same as in 0.2.0.
