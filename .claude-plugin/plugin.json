@@ -1,9 +1,9 @@
 {
   "name": "speechkin",
   "displayName": "Speechkin",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Turn your memories into a speech in your own words, with an estimated speaking time and cue cards.",
-  "author": { "name": "Speechkin", "url": "https://speechkin.com" },
+  "author": { "name": "Clevin Canales", "url": "https://speechkin.com" },
   "homepage": "https://speechkin.com",
   "repository": "https://github.com/knee5/speechkin-plugin",
   "license": "MIT",

@@ -89,7 +89,7 @@ It is one text file. It runs no code, has no server and sends nothing to Speechk
 | Blind choice between the two | 10 of 36 | 26 of 36 |
 | Fixed conversations: passed the checks | not run with these checks | 18 of 18 |
 
-Claude Sonnet 5.6 played the app and the speaker. Claude Opus 5.6 was the judge. The samples are small, with 12 speeches for each version, and no person rated them. After these simulated runs, one sentence of the instructions changed, and the fixed conversations ran again. Version 0.2.1 has the same instructions as 0.2.0. [All results](evals/results).
+Claude Sonnet 5.6 played the app and the speaker. Claude Opus 5.6 was the judge. The samples are small, with 12 speeches for each version, and no person rated them. After these simulated runs, one sentence of the instructions changed, and the fixed conversations ran again. Versions 0.2.1 and 0.2.2 have the same instructions as 0.2.0. [All results](evals/results).
 
 ## Build
 
@@ -97,6 +97,6 @@ Claude Sonnet 5.6 played the app and the speaker. Claude Opus 5.6 was the judge.
 
 `site/` holds the source of [speechkin.com](https://speechkin.com). `npm run build` in that folder writes the static pages from the files of this repository, and `npm test` checks them in a browser.
 
-## License
+## Author and license
 
-[MIT](LICENSE)
+Made by Clevin Canales. The license is [MIT](LICENSE).
