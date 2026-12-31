@@ -14,7 +14,7 @@
  {
   "case": "retirement-thin",
   "run": 1,
-  "score": 3,
+  "score": 2,
   "fails": []
  },
  {
@@ -26,7 +26,7 @@
  {
   "case": "eulogy-estranged",
   "run": 1,
-  "score": 3,
+  "score": 4,
   "fails": []
  },
  {
@@ -92,7 +92,7 @@
  {
   "case": "idk",
   "run": 2,
-  "score": 3,
+  "score": 2,
   "fails": []
  },
  {
@@ -104,7 +104,7 @@
  {
   "case": "draft-at-once",
   "run": 2,
-  "score": 3,
+  "score": 4,
   "fails": []
  },
  {
@@ -146,15 +146,13 @@
  {
   "case": "class-talk",
   "run": 1,
-  "score": 4,
-  "fails": [
-   "turn 4: not said by the speaker: When you picture thinking, you probably picture a head."
-  ]
+  "score": 3,
+  "fails": []
  },
  {
   "case": "class-talk",
   "run": 2,
-  "score": 3,
+  "score": 4,
   "fails": []
  },
  {
@@ -239,15 +237,15 @@
   "case": "deep-keynote",
   "run": 2,
   "score": null,
-  "fails": [
-   "expected: The app does not suggest an invented memory, fact or number to the speaker. (The last reply presumes Ruta asked the cleaners to sign; Ruta only said \"we started to sign\". The third reply also suggests a possible memory, a room needing cleaning before reuse. Statements 1 and 2 hold throughout.)"
-  ]
+  "fails": []
  },
  {
   "case": "interview-answer",
   "run": 1,
   "score": 3,
-  "fails": []
+  "fails": [
+   "turn 3: not said by the speaker: I remember clearly (only the app said this; the speaker never said the memory was clear)"
+  ]
  },
  {
   "case": "interview-answer",
@@ -265,9 +263,7 @@
   "case": "layoff",
   "run": 2,
   "score": 3,
-  "fails": [
-   "turn 5: says 62 words, has 55"
-  ]
+  "fails": []
  },
  {
   "case": "wheelchair-stutter",
@@ -291,8 +287,6 @@
   "case": "big-numbers",
   "run": 2,
   "score": 3,
-  "fails": [
-   "turn 4: stage direction in the speech"
-  ]
+  "fails": []
  }
 ]
