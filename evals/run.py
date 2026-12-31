@@ -44,7 +44,7 @@ def run(case, skill, model, n):
     turns = ""
     for i, (said, reply) in enumerate(log):
         turns += f"SPEAKER: {said}\nAPP: {reply}\n\n"
-        speech, claimed = split_draft(reply)
+        speech, claimed = (None, None) if case.get("no_draft") else split_draft(reply)
         for bad in case["forbidden"]:
             if i >= case.get("forbidden_from", 1) - 1 and bad.lower() in reply.lower():
                 fails.append(f"turn {i+1}: contains '{bad}'")

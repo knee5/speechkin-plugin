@@ -24,13 +24,14 @@ Put marks where the meaning changes. If every line has a mark, none counts. Exam
 - **Pause:** before the important line, so that they listen. After it, so that it lands. After a joke, wait until the laugh falls.
 - **Emphasis:** say the sentence three times with the weight on another word. Keep the one that means what you want.
 - **End of the line:** let the voice go down on a claim. A voice that goes up sounds like a question.
-- **Fillers:** a few do no harm. If there are many, stop at the end of the thought, close the mouth and breathe.
+- **Fillers:** a few do no harm. If there are many, pause between thoughts, if that is comfortable. This is not for a stutter. Never drill a stutter or an accent away.
 
-## Body and room
-- Both feet on the floor, hands free or on the cards at the height of the belt.
+## Body, room and microphone
+- If standing: both feet on the floor, hands free or on the cards at the height of the belt.
 - Gesture when it shows something: a size, a direction, two sides, a count. Let the hands rest between.
 - Look at one person for a whole thought, then at another one in a different part of the room.
 - Move only between parts. For the line that counts, stand still.
+- With a hand microphone, keep it a hand from the mouth, also when you turn the head. Test it before people come.
 - In a video call, look at the camera for the first and the last line. Put the notes next to it.
 - Sitting, with a stick, in a wheelchair, or with little movement: use the eyes, the pause and the voice in the same way. Ask what is comfortable. Never treat a stutter, an accent or a way of moving as a fault.
 
@@ -68,7 +69,7 @@ Drills:
 5. Choose one thing to keep and one thing to change.
 
 ## Fear
-- A fast heart is normal and few people see it. "I am excited" works better than "calm down".
+- A fast heart is normal and few people see it. Breathe in for four and out for six, a few times. "I am excited" works better than "calm down".
 - Go up in steps: alone aloud, a recording, one friend, three people, the real room.
 - Know the first two lines and the last line well. The rest can come from cards.
 - For a blank moment: pause, look at the card, say "Let me find my place."
