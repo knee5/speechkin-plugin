@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (2026-12-30)
+
+- It also asks before it looks up the style of a speaker or the customs of an occasion. In 1.0.0 it could start that search by itself.
+
 ## 1.0.0 (2026-12-30)
 
 - Every kind of speech, not only four occasions: awards, pitches, keynotes, class talks, apologies, bad news and more.

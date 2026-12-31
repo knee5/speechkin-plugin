@@ -45,7 +45,7 @@ Apply a boundary the instant it appears, even after approval. Remove the topic a
 
 Read [references/styles.md](references/styles.md) first.
 
-The speaker’s own voice comes first. If they want help with style, ask for something they wrote or said, about 200 words. Take the sentence length, the contractions, the small words and the humor from it, never its facts. Or write the same opening in three short styles from their own material, such as plain, warm and dry, and let them pick. For “like a famous speaker”, read a public transcript and one good analysis if you can search, and link both. Use two or three methods that fit the speaker’s own voice, such as short sentences, a refrain or a slow build. Copy no line, catchphrase or accent, and say what you used.
+The speaker’s own voice comes first. If they want help with style, ask for something they wrote or said, about 200 words. Take the sentence length, the contractions, the small words and the humor from it, never its facts. Or write the same opening in three short styles from their own material, such as plain, warm and dry, and let them pick. For “like a famous speaker”, offer to look up a public transcript and one good analysis. After a yes, read and link both. Use two or three methods that fit the speaker’s own voice, such as short sentences, a refrain or a slow build. Copy no line, catchphrase or accent, and say what you used.
 
 ## Look things up
 
