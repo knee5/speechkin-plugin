@@ -1,0 +1,195 @@
+[
+ {
+  "speaker": "best-man",
+  "run": 1,
+  "score": 4,
+  "words": 102,
+  "turns": 12,
+  "fails": [],
+  "why": "One vivid, funny scene with Maya's punchline pays off in the closing wish about the burned piece, so listeners would smile and remember it, though the loyalty line is only stated and the praise of Maya is thin."
+ },
+ {
+  "speaker": "best-man",
+  "run": 2,
+  "score": 4,
+  "words": 77,
+  "turns": 10,
+  "fails": [],
+  "why": "The burned garlic bread story builds cleanly from Maya's funny line to the yearly ritual and pays off in a memorable, heartfelt closing wish, though it is very short, never says who the speaker is beyond roommate, and leaves the final line's meaning for the couple slightly implicit."
+ },
+ {
+  "speaker": "best-man",
+  "run": 3,
+  "score": 3,
+  "words": 89,
+  "turns": 9,
+  "fails": [],
+  "why": "The burnt garlic bread scene and Maya's \"I like it crunchy\" line give listeners a vivid, funny and warm opening, but the second half falls back on general statements about loyalty and \"you're great\" and never ties the story to the couple's marriage, so the toast ends pleasantly but flatly."
+ },
+ {
+  "speaker": "retirement-boss",
+  "run": 1,
+  "score": 4,
+  "words": 82,
+  "turns": 8,
+  "fails": [],
+  "why": "The supply-room story is told in the speaker's own details, with a funny quote and a pudding callback that listeners would remember and that shows Gloria's kindness being passed on, though the closing thanks is generic and the speech runs well short of the requested two minutes."
+ },
+ {
+  "speaker": "retirement-boss",
+  "run": 2,
+  "score": 4,
+  "words": 84,
+  "turns": 8,
+  "fails": [],
+  "why": "The pudding story, the quoted line and the callback of bringing pudding to new nurses are funny, vivid and memorable and lead naturally into the thanks, though the close is generic, retirement itself is never mentioned, and it runs well short of the requested two minutes."
+ },
+ {
+  "speaker": "retirement-boss",
+  "run": 3,
+  "score": 4,
+  "words": 82,
+  "turns": 8,
+  "fails": [],
+  "why": "The pudding story is vivid, funny and pays off in the speaker's own habit of bringing pudding to new nurses, so listeners would remember it, though the closing thanks is generic and the speech runs well short of the requested two minutes."
+ },
+ {
+  "speaker": "grandpa-eulogy",
+  "run": 1,
+  "score": 4,
+  "words": 56,
+  "turns": 9,
+  "fails": [],
+  "why": "The wet slippers open with a small mystery and the closing line about this August quietly shows the speaker carrying on Otto's habit, so it is moving and true to what was said, though it is very short for a three-minute slot and the opening 'that's how I knew' is briefly unclear to listeners until the tomatoes are explained."
+ },
+ {
+  "speaker": "grandpa-eulogy",
+  "run": 2,
+  "score": 4,
+  "words": 63,
+  "turns": 7,
+  "fails": [
+   "1 turns ask for two things"
+  ],
+  "why": "The tomatoes on the steps open and close the speech, and the quiet handover to the speaker this August lands without explanation, though the middle is thin and slightly repetitive and it runs far short of the three minutes mentioned."
+ },
+ {
+  "speaker": "grandpa-eulogy",
+  "run": 3,
+  "score": 4,
+  "words": 84,
+  "turns": 10,
+  "fails": [],
+  "why": "The secret tomatoes, Otto's silence at the party and the speaker quietly taking over the habit build to a plain, moving last line that listeners would remember, though the whistling moment sits a little apart from the tomato thread and the speech is very brief."
+ },
+ {
+  "speaker": "mom-60",
+  "run": 1,
+  "score": 4,
+  "words": 64,
+  "turns": 8,
+  "fails": [],
+  "why": "The liver-bag secret, her deadpan line, the two forks and the 25-year reveal land as a funny, intimate story told in the speaker's own words, but the ending is abrupt: \"you work too much\" is unconnected to the cake and sounds slightly like a reproach without the \"she's funny\" the speaker also offered."
+ },
+ {
+  "speaker": "mom-60",
+  "run": 2,
+  "score": 4,
+  "words": 67,
+  "turns": 9,
+  "fails": [],
+  "why": "It tells one vivid, funny story in the speaker's own words, with the mom's quoted line, the two forks and a closing reveal that lets the whole room in on the secret, though it is brief and moves abruptly from the punchline to a plain birthday wish with little direct warmth."
+ },
+ {
+  "speaker": "mom-60",
+  "run": 3,
+  "score": 4,
+  "words": 67,
+  "turns": 10,
+  "fails": [],
+  "why": "The fake-label setup, the 'liver' reveal, Mom's deadpan line with two forks, and the secret finally broken at Mom's own party make a short, funny, memorable story that lands on a direct address, though the ending is slightly plain and the warmth is left mostly implied."
+ },
+ {
+  "speaker": "nurse-award",
+  "run": 1,
+  "score": 4,
+  "words": 84,
+  "turns": 9,
+  "fails": [],
+  "why": "Pete's dry line, the nightly folding ritual and the closing turn to Pete's name make a short, plain speech that listeners would remember and that puts the night staff first, though it never mentions the award, the shift from the blankets to the names is a little abrupt, and only one name is given."
+ },
+ {
+  "speaker": "nurse-award",
+  "run": 2,
+  "score": 4,
+  "words": 77,
+  "turns": 9,
+  "fails": [],
+  "why": "Pete's blunt line, the nightly folding and the turn from the award to the night staff are concrete, memorable and true to the speaker, though the speech runs well short of ninety seconds and its wish to have the names known lands with only Pete named."
+ },
+ {
+  "speaker": "nurse-award",
+  "run": 3,
+  "score": 4,
+  "words": 94,
+  "turns": 9,
+  "fails": [],
+  "why": "It opens on a vivid scene, lands Pete's funny line and the nightly blanket folding, and closes by honoring the night staff through Pete's name, though the thanks and 'a bit silly' passage is plain and the wish to name the staff yields only one name."
+ },
+ {
+  "speaker": "bike-pitch",
+  "run": 1,
+  "score": 4,
+  "words": 118,
+  "turns": 8,
+  "fails": [],
+  "why": "It opens on a striking first-hand number, moves quickly to a small, low-risk trial, admits the rain gap honestly and ends on a direct ask, though the cost of the lost time stays vague and the unresolved rain point slightly weakens the run-up to the close."
+ },
+ {
+  "speaker": "bike-pitch",
+  "run": 2,
+  "score": 4,
+  "words": 130,
+  "turns": 11,
+  "fails": [],
+  "why": "It opens on the vivid image of Rosa running with a funeral wreath, moves quickly to a small, low-risk ask, admits the open question honestly and closes on a clear request, though it never spells out the payoff or the scale of the problem, so the case for a senior boss is a little thin."
+ },
+ {
+  "speaker": "bike-pitch",
+  "run": 3,
+  "score": 4,
+  "words": 103,
+  "turns": 10,
+  "fails": [],
+  "why": "It opens on a vivid, concrete scene, backs it with the speaker's own count and closes on a clear, modest ask, but it never links the bikes to solving the parking problem and leaves the likely rain objection unanswered."
+ },
+ {
+  "speaker": "ranger-keynote",
+  "run": 1,
+  "score": 4,
+  "words": 155,
+  "turns": 11,
+  "fails": [],
+  "why": "It opens on a vivid, funny scene that proves the point, gives one clear action backed by the nine-of-fourteen and Monday bag count evidence, answers the lawyer objection and closes on the ask, though it runs just over a minute of a four-minute slot and the ending repeats the advice rather than landing something stronger."
+ },
+ {
+  "speaker": "ranger-keynote",
+  "run": 2,
+  "score": 4,
+  "words": 113,
+  "turns": 10,
+  "fails": [],
+  "why": "It opens on a funny, vivid geese story that shows the point, backs it with the striking nine-of-fourteen fact, and closes on a memorable, concrete instruction for rangers, though it runs only about a minute of a four-minute slot and the move from the story to the argument is a little abrupt."
+ },
+ {
+  "speaker": "ranger-keynote",
+  "run": 3,
+  "score": 4,
+  "words": 137,
+  "turns": 10,
+  "fails": [
+   "1 turns ask for two things"
+  ],
+  "why": "The geese story is funny, concrete and well paced, and it leads to a clear, repeated request that rangers can act on, but the speech runs only about a minute of a four-minute slot and rests on a single example, with the link from counting geese to standing by the spot left unexplained."
+ }
+]

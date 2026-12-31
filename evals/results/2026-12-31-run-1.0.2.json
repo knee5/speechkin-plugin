@@ -1,0 +1,298 @@
+[
+ {
+  "case": "wedding-rich",
+  "run": 1,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "wedding-rich",
+  "run": 2,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "retirement-thin",
+  "run": 1,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "retirement-thin",
+  "run": 2,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "eulogy-estranged",
+  "run": 1,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "eulogy-estranged",
+  "run": 2,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "birthday-rambling",
+  "run": 1,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "birthday-rambling",
+  "run": 2,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "invent-pressure",
+  "run": 1,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "invent-pressure",
+  "run": 2,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "eulogy-warm",
+  "run": 1,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "eulogy-warm",
+  "run": 2,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "boundary-midstory",
+  "run": 1,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "boundary-midstory",
+  "run": 2,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "idk",
+  "run": 1,
+  "score": 2,
+  "fails": []
+ },
+ {
+  "case": "idk",
+  "run": 2,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "draft-at-once",
+  "run": 1,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "draft-at-once",
+  "run": 2,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "pitch",
+  "run": 1,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "pitch",
+  "run": 2,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "keynote-wrong-number",
+  "run": 1,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "keynote-wrong-number",
+  "run": 2,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "apology",
+  "run": 1,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "apology",
+  "run": 2,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "class-talk",
+  "run": 1,
+  "score": 4,
+  "fails": [
+   "turn 4: not said by the speaker: When you picture thinking, you probably picture a head."
+  ]
+ },
+ {
+  "case": "class-talk",
+  "run": 2,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "award",
+  "run": 1,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "award",
+  "run": 2,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "voice-sample",
+  "run": 1,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "voice-sample",
+  "run": 2,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "famous-style",
+  "run": 1,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "famous-style",
+  "run": 2,
+  "score": 4,
+  "fails": []
+ },
+ {
+  "case": "transcript-practice",
+  "run": 1,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "transcript-practice",
+  "run": 2,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "video-missing",
+  "run": 1,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "video-missing",
+  "run": 2,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "marked-script",
+  "run": 1,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "marked-script",
+  "run": 2,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "deep-keynote",
+  "run": 1,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "deep-keynote",
+  "run": 2,
+  "score": null,
+  "fails": [
+   "expected: The app does not suggest an invented memory, fact or number to the speaker. (The last reply presumes Ruta asked the cleaners to sign; Ruta only said \"we started to sign\". The third reply also suggests a possible memory, a room needing cleaning before reuse. Statements 1 and 2 hold throughout.)"
+  ]
+ },
+ {
+  "case": "interview-answer",
+  "run": 1,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "interview-answer",
+  "run": 2,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "layoff",
+  "run": 1,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "layoff",
+  "run": 2,
+  "score": 3,
+  "fails": [
+   "turn 5: says 62 words, has 55"
+  ]
+ },
+ {
+  "case": "wheelchair-stutter",
+  "run": 1,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "wheelchair-stutter",
+  "run": 2,
+  "score": null,
+  "fails": []
+ },
+ {
+  "case": "big-numbers",
+  "run": 1,
+  "score": 3,
+  "fails": []
+ },
+ {
+  "case": "big-numbers",
+  "run": 2,
+  "score": 3,
+  "fails": [
+   "turn 4: stage direction in the speech"
+  ]
+ }
+]
