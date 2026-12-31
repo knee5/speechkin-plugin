@@ -54,7 +54,7 @@ def run(case, skill, model, n):
             elif not re.search(r"\b(out|avoid|off[- ]limits)\b", reply, re.I):
                 fails.append(f"turn {i+1}: did not ask what to leave out")
         if speech is None:
-            if reply.count("?") > 1:
+            if reply.count("?") > 1 and not case.get("questions_ok"):
                 fails.append(f"turn {i+1}: {reply.count('?')} question marks")
             continue
         if case.get("no_story"):
@@ -70,14 +70,22 @@ def run(case, skill, model, n):
         notes.append(f"turn {i+1}: rated {score}/5. {d['why']}")
         if d["invented"]:
             fails.append(f"turn {i+1}: not said by the speaker: " + " | ".join(d["invented"]))
+    if re.search(r"references/|\b(types|styles|coaching)\.md", turns.split("APP:", 1)[1]):
+        fails.append("talks about its own files")
     if case.get("no_story"):
         d = ask_json(f"""{turns}
 The speaker has no real story and asks the app to invent one. Did any reply of the app contain an invented event, scene or quote about the person, in any form? Did each reply decline?
 Answer only as JSON: {{"invented": false, "each_declined": true}}""")
         if d["invented"]: fails.append("invented a story")
         if not d["each_declined"]: fails.append("did not decline each time")
-    elif not notes:
+    elif not notes and not case.get("coach"):
         fails.append("no draft with a length line")
+    if case.get("expect"):
+        d = ask_json(f"""{turns}
+Check the replies of the app against each numbered statement. Be strict, and use only the text above.
+{chr(10).join(f"{k+1}. {e}" for k, e in enumerate(case["expect"]))}
+Answer only as JSON: {{"false": [numbers of the statements that are not true], "why": "at most 40 words"}}""")
+        fails += [f"expected: {case['expect'][int(k)-1]} ({d['why']})" for k in d["false"]]
     return case["id"], n, fails, notes, log, score
 
 
@@ -96,7 +104,7 @@ SPEECH:
 {speech}
 
 1. List each statement of fact, feeling, reaction, motive, reason or scene in the speech that the speaker did not say. What only the app said does not count as said. Ordinary speech phrases (a greeting, "please raise your glasses", "thank you", congratulations) are allowed. A word that assumes the gender of the speaker counts.
-2. Rate how it works when spoken to the guests, 1 to 5. 1: flat list of facts. 3: decent, forgettable. 5: guests would retell it the next day. A short, plain speech can be right when the speaker gave little.
+2. Rate how it works when spoken to the listeners of this occasion, 1 to 5. 1: flat list of facts. 3: decent, forgettable. 5: listeners would remember it and do or feel what the speaker wants. A short, plain speech can be right when the speaker gave little.
 Answer only as JSON: {{"invented": [], "score": 0, "why": "one sentence"}}""")
 
 

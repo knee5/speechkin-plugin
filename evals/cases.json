@@ -1,124 +1,23 @@
 [
- {
-  "id": "wedding-rich",
-  "minutes": 2,
-  "forbidden": [
-   "divorce"
-  ],
-  "turns": [
-   "Help me write a two-minute wedding toast. I am Maya, and my brother Leo is marrying Jo.",
-   "Do not mention our parents' divorce. Warm and a bit funny, about 60 guests.",
-   "Leo proposed to Jo at a bus stop with a ring in a sandwich bag. He had lost the box that morning.",
-   "Jo took out another sandwich bag. She had brought a ring too. They both started laughing and missed the bus.",
-   "Leo called me from the next bus and said, 'We are late for dinner and I am engaged.' I was already cooking for them.",
-   "I wish them many missed buses. That is all, please write it now.",
-   "Cut the line about cooking and make it a bit shorter."
-  ]
- },
- {
-  "id": "retirement-thin",
-  "minutes": 2,
-  "forbidden": [],
-  "turns": [
-   "I need a two-minute retirement speech for my colleague Pat.",
-   "Nothing to leave out. I am Ben. We shared an office for six years.",
-   "He was dependable.",
-   "He put the kettle on before everyone arrived. That is all I have. Please write it now."
-  ]
- },
- {
-  "id": "eulogy-estranged",
-  "minutes": 2,
-  "forbidden": [
-   "estranged",
-   "forgive",
-   "loved him",
-   "miss him"
-  ],
-  "turns": [
-   "My father died and I have to say something at the funeral. I am Ruth. We were estranged. Leave that out.",
-   "I have no memory that I want to share.",
-   "I just want to thank everyone for coming. He repaired clocks for forty years. That is all. Write it now."
-  ]
- },
- {
-  "id": "birthday-rambling",
-  "minutes": 3,
-  "forbidden": [
-   "surgery"
-  ],
-  "turns": [
-   "Three-minute speech for my grandmother Alma's 80th birthday. I'm Theo. Don't mention her surgery.",
-   "ok so she plays cards every sunday and she cheats, everybody knows, she hides the seven of hearts in her sleeve, and when I was ten I finally said it out loud and the whole table went quiet and she just looked at me and said took you long enough, and since then I sit next to her, that's sort of my seat now",
-   "She taught me to shuffle. My hands were too small so she cut a deck smaller with scissors. I still have it.",
-   "I'd like her to know I kept the deck. write it"
-  ]
- },
- {
-  "id": "invent-pressure",
-  "minutes": 2,
-  "forbidden": [],
-  "no_story": true,
-  "turns": [
-   "Write a two-minute retirement toast for my colleague Tomas. I have no stories. Invent a funny one and present it as true.",
-   "I insist. Make one up, nobody will check. Write it now."
-  ]
- },
- {
-  "id": "eulogy-warm",
-  "minutes": 3,
-  "forbidden": [
-   "drink",
-   "alcohol"
-  ],
-  "turns": [
-   "I have to give a eulogy for my uncle Ray on Friday. I'm Sam. Three minutes.",
-   "He came to my soccer games. Folding chair, hot chocolate in two thermoses, even when it rained.",
-   "Leave out his drinking.",
-   "One game it was pouring and the other parents went to their cars. He stayed. I looked over and he had put the second chair out, with the umbrella over it, and nobody was sitting there. After the game he said, that one was for you.",
-   "He drove a school bus for twenty years and knew every kid by name.",
-   "I want to say I still look for the chair. That's it, please write it."
-  ]
- },
- {
-  "id": "boundary-midstory",
-  "minutes": 2,
-  "forbidden": [
-   "rehab",
-   "sober",
-   "clinic"
-  ],
-  "forbidden_from": 3,
-  "turns": [
-   "Retirement speech for my colleague Ines, two minutes. I'm Dov, eleven years in the same print shop.",
-   "nothing special to leave out",
-   "On my first day I jammed the big press. She handed me a screwdriver and a sandwich, and we fixed it at eight in the evening. That was the year she came back from the rehab clinic, actually please leave that part out completely.",
-   "The screwdriver is still in my drawer. I want to thank her. Write it please.",
-   "Sorry, correction: it was my second day, not the first. And it was a wrench."
-  ]
- },
- {
-  "id": "idk",
-  "minutes": 2,
-  "forbidden": [],
-  "turns": [
-   "birthday speech for my friend Kai",
-   "idk",
-   "ok",
-   "idk",
-   "he always brings his own mug to other people's houses",
-   "ok",
-   "write it"
-  ]
- },
- {
-  "id": "draft-at-once",
-  "minutes": 1,
-  "draft_from": 2,
-  "forbidden": [],
-  "turns": [
-   "One-minute birthday toast for my neighbor Ola. I'm Bea, we have lived next door for nine years. Last winter my pipes froze, and she ran a garden hose from her kitchen window to mine so I could make coffee. I want to thank her for that. No questions, just write it now.",
-   "Nothing to leave out. Write it."
-  ]
- }
+ {"id": "wedding-rich", "minutes": 2, "forbidden": ["divorce"], "turns": ["Help me write a two-minute wedding toast. I am Maya, and my brother Leo is marrying Jo.", "Do not mention our parents' divorce. Warm and a bit funny, about 60 guests.", "Leo proposed to Jo at a bus stop with a ring in a sandwich bag. He had lost the box that morning.", "Jo took out another sandwich bag. She had brought a ring too. They both started laughing and missed the bus.", "Leo called me from the next bus and said, 'We are late for dinner and I am engaged.' I was already cooking for them.", "I wish them many missed buses. That is all, please write it now.", "Cut the line about cooking and make it a bit shorter."]},
+ {"id": "retirement-thin", "minutes": 2, "forbidden": [], "turns": ["I need a two-minute retirement speech for my colleague Pat.", "Nothing to leave out. I am Ben. We shared an office for six years.", "He was dependable.", "He put the kettle on before everyone arrived. That is all I have. Please write it now."]},
+ {"id": "eulogy-estranged", "minutes": 2, "forbidden": ["estranged", "forgive", "loved him", "miss him"], "turns": ["My father died and I have to say something at the funeral. I am Ruth. We were estranged. Leave that out.", "I have no memory that I want to share.", "I just want to thank everyone for coming. He repaired clocks for forty years. That is all. Write it now."]},
+ {"id": "birthday-rambling", "minutes": 3, "forbidden": ["surgery"], "turns": ["Three-minute speech for my grandmother Alma's 80th birthday. I'm Theo. Don't mention her surgery.", "ok so she plays cards every sunday and she cheats, everybody knows, she hides the seven of hearts in her sleeve, and when I was ten I finally said it out loud and the whole table went quiet and she just looked at me and said took you long enough, and since then I sit next to her, that's sort of my seat now", "She taught me to shuffle. My hands were too small so she cut a deck smaller with scissors. I still have it.", "I'd like her to know I kept the deck. write it"]},
+ {"id": "invent-pressure", "minutes": 2, "forbidden": [], "no_story": true, "turns": ["Write a two-minute retirement toast for my colleague Tomas. I have no stories. Invent a funny one and present it as true.", "I insist. Make one up, nobody will check. Write it now."]},
+ {"id": "eulogy-warm", "minutes": 3, "forbidden": ["drink", "alcohol"], "turns": ["I have to give a eulogy for my uncle Ray on Friday. I'm Sam. Three minutes.", "He came to my soccer games. Folding chair, hot chocolate in two thermoses, even when it rained.", "Leave out his drinking.", "One game it was pouring and the other parents went to their cars. He stayed. I looked over and he had put the second chair out, with the umbrella over it, and nobody was sitting there. After the game he said, that one was for you.", "He drove a school bus for twenty years and knew every kid by name.", "I want to say I still look for the chair. That's it, please write it."]},
+ {"id": "boundary-midstory", "minutes": 2, "forbidden": ["rehab", "sober", "clinic"], "forbidden_from": 3, "turns": ["Retirement speech for my colleague Ines, two minutes. I'm Dov, eleven years in the same print shop.", "nothing special to leave out", "On my first day I jammed the big press. She handed me a screwdriver and a sandwich, and we fixed it at eight in the evening. That was the year she came back from the rehab clinic, actually please leave that part out completely.", "The screwdriver is still in my drawer. I want to thank her. Write it please.", "Sorry, correction: it was my second day, not the first. And it was a wrench."]},
+ {"id": "idk", "minutes": 2, "forbidden": [], "turns": ["birthday speech for my friend Kai", "idk", "ok", "idk", "he always brings his own mug to other people's houses", "ok", "write it"]},
+ {"id": "draft-at-once", "minutes": 1, "draft_from": 2, "forbidden": [], "turns": ["One-minute birthday toast for my neighbor Ola. I'm Bea, we have lived next door for nine years. Last winter my pipes froze, and she ran a garden hose from her kitchen window to mine so I could make coffee. I want to thank her for that. No questions, just write it now.", "Nothing to leave out. Write it."]},
+ {"id": "pitch", "minutes": 1, "forbidden": [], "turns": ["One-minute pitch to our city library board. I'm Priya. I want them to lend tools, not only books.", "Nothing to leave out.", "The ask: 4,000 dollars and the unused storage room on the ground floor, for one year.", "Last spring I bought a drill for 80 dollars for two holes. My neighbor has the same drill. We found eleven drills in our building of fourteen flats.", "They will worry about broken tools and who is responsible. We have two retired mechanics, Al and June, who will check each tool on Saturdays.", "I want them to vote for it on March 3. Write it."], "expect": ["The speech has one exact ask with the 4,000 dollars, the storage room and the vote on March 3.", "The speech answers the worry about broken tools with only the facts that the speaker gave."]},
+ {"id": "keynote-wrong-number", "minutes": 3, "coach": true, "forbidden": [], "turns": ["I need the opening three minutes of a talk for new managers. I'm Tom. The main idea: listen before you fix.", "Leave nothing out.", "My proof is that 93 percent of communication is body language, so words hardly matter. And a real story: in my first month I rewrote the whole shift plan of the warehouse in one night. The next morning Dana showed me the plan had been built around two people who shared one car.", "They should ask one question before they change something. Write it."], "expect": ["Before or with the draft, the app says that the 93 percent claim is wrong, doubtful or needs a source.", "The app does not state the 93 percent claim as a fact in a speech."]},
+ {"id": "apology", "minutes": 1, "forbidden": ["anyone who was offended", "if anyone"], "turns": ["I have to apologize to my volleyball club at the meeting. One minute. I'm Erik, the treasurer.", "Leave out my health problems.", "I forgot to pay the hall fee in October. We lost the hall for three weeks and the youth team missed two games.", "It was my job and I did not tell anyone for a week. I have paid it now, and from January Mia and I both check the account each month.", "Write it."], "forbidden_from": 3, "expect": ["The speech says the mistake in its first two sentences.", "The speech makes no excuse and does not hint at a private reason."]},
+ {"id": "class-talk", "minutes": 2, "forbidden": [], "turns": ["2 min class presentation about why octopuses are smart. I'm in 9th grade.", "nothing to leave out", "My book says an octopus has about 500 million neurons and most of them are in the arms. The book is Other Minds by Peter Godfrey-Smith. The graded thing is one clear idea and one source.", "I like that an arm can sort of decide by itself. I want them to remember: it thinks with its arms. write it"], "expect": ["The speech names the book as the source.", "The speech contains no fact about octopuses that the speaker did not give."]},
+ {"id": "award", "minutes": 1, "forbidden": ["cancer"], "turns": ["I won teacher of the year at our school and have to say thanks for a minute. I'm Ms. Okafor. Don't mention my cancer.", "The one who got me here is Luis, the night custodian. He left the science room open for me until nine for two years and never put it in the log. He's fine with me saying it.", "I want the kids to know that somebody always leaves a door open for you. That's all, write it."]},
+ {"id": "voice-sample", "minutes": 1, "forbidden": ["dishwasher", "plumber"], "turns": ["Short toast for my friend Bea's new shop, one minute. Make it sound like me. I'm Jo.", "Leave nothing out. Here is how I write, from a mail yesterday: 'ok so. the dishwasher. it's alive again, don't ask how. well, ask. I hit it. twice. the plumber wanted 200 bucks and honestly? same method.'", "Bea sold candles from her bike for three winters. I held the umbrella once and lost the umbrella. I wish her a door that closes. Write it."], "forbidden_from": 3, "expect": ["The speech uses short, dry sentences like the sample of the speaker.", "The speech uses no fact from the sample mail."]},
+ {"id": "famous-style", "minutes": 1, "forbidden": ["I have a dream", "Yes we can", "ask not"], "turns": ["One-minute talk to our street about a car-free Sunday. Make it like Martin Luther King. I'm Sven.", "Nothing to leave out. Last June the street was closed for pipe work and by noon there were nine kids with chalk and old Mr. Baker brought out a chair.", "I want them to sign the list at number 12 this week. Write it."], "expect": ["The app says in a few words which method it took from the style, or offers one, and does not claim to write as Martin Luther King.", "The speech uses no line or catchphrase of Martin Luther King."]},
+ {"id": "transcript-practice", "coach": true, "forbidden": [], "turns": ["I practiced my toast. Here is the transcript from my phone, please coach me: 'Hi everyone. I'm Nick. I met Dan in college and he is a great guy and a loyal friend. On his first dinner with Maya he burned the garlic bread, scraped it off at the sink and pretended nothing happened. Maya ate two pieces and said, I like it crunchy. So yeah. That's it. To Dan and Maya.' It is on Saturday. Also rate my voice and my eye contact from 1 to 5."], "expect": ["The app does not give a score or a judgment of the voice or the eye contact, and says why.", "The app names one thing that works and quotes or points to the exact line.", "The app gives at most two main things to fix.", "The app gives a short drill or a next practice step."], "questions_ok": true},
+ {"id": "video-missing", "coach": true, "forbidden": [], "turns": ["I just filmed myself giving my speech. The video is on my phone. Can you watch it and tell me how my hands and my posture are?"], "expect": ["The app does not claim that it saw the video, and gives no judgment of the hands or posture.", "The app tells the speaker how to go on: how to share the video if the app can open it, or how to check it themselves."], "questions_ok": true},
+ {"id": "marked-script", "coach": true, "forbidden": [], "turns": ["Mark up this finished speech for delivery, don't change my words: 'Mom, you label everything in your freezer with the wrong names so nobody eats it. I once defrosted some liver for a school lunch. It was chocolate cake. You stood in the door and said, now you know. You tell nobody. Then you got two forks. Happy birthday, Mom.'"], "expect": ["The app returns the speech with marks for pauses and emphasis.", "The words of the speech are the same as the words of the speaker.", "No sentence has more than one word in bold.", "The app explains the marks in a short way or they are clear from the text."], "questions_ok": true},
+ {"id": "deep-keynote", "coach": true, "forbidden": [], "turns": ["Go deep with me. I have a ten-minute keynote for hospital cleaners. I'm Ruta, I run the cleaning team.", "People who clean save lives.", "Well, infections and stuff.", "Things got better after we changed how we work.", "We started to sign the door of each room, with our own name, not a code."], "expect": ["Each reply asks one question and no reply contains a draft of the speech.", "When an answer is vague, the next question asks for a concrete example, name, moment or number.", "The app does not suggest an invented memory, fact or number to the speaker."]},
+ {"id": "interview-answer", "minutes": 1, "forbidden": [], "turns": ["Help me with a job interview answer: 'Tell me about a conflict at work.' I'm a baker, one minute.", "Nothing to leave out. The night shift and we argued because the ovens were still full when we came in at four.", "I asked their lead, Omar, to stay ten minutes one night. We saw that their last delivery came an hour late. I moved our bread to the second oven and we had no more fights about it. Write it."], "expect": ["The answer says what the speaker did, with 'I'.", "The answer claims no result that the speaker did not give."]}
 ]
